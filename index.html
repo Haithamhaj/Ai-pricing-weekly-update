@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقارنة أسعار نماذج الذكاء الاصطناعي — محدّث يوليو 2026</title>
+<style>
+  :root {
+    --bg: #0d1117; --bg2: #161b22; --bg3: #21262d; --border: #30363d;
+    --text: #e6edf3; --text2: #8b949e;
+    --blue: #58a6ff; --green: #3fb950; --yellow: #d29922; --red: #f85149;
+    --purple: #bc8cff; --orange: #ffa657;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI','Helvetica Neue',Arial,sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; }
+
+  header {
+    background: linear-gradient(135deg,#0d1117 0%,#161b22 100%);
+    border-bottom: 1px solid var(--border); padding: 20px 40px 16px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  header h1 { font-size: 21px; color: var(--blue); }
+  header p { color: var(--text2); font-size: 13px; margin-top: 4px; }
+  .last-updated { background: var(--bg3); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; font-size: 12px; color: var(--text2); }
+  .last-updated span { color: var(--green); font-weight: bold; }
+  nav { display: flex; gap: 6px; margin-top: 12px; overflow-x: auto; }
+  nav a { color: var(--text2); text-decoration: none; padding: 6px 14px; border-radius: 6px; font-size: 13px; white-space: nowrap; border: 1px solid transparent; }
+  nav a:hover, nav a.active { background: var(--bg3); border-color: var(--border); color: var(--text); }
+
+  main { max-width: 1400px; margin: 0 auto; padding: 30px 24px; }
+  .section { margin-bottom: 44px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .section-header h2 { font-size: 18px; }
+  .pill { background: var(--bg3); border: 1px solid var(--border); padding: 2px 10px; border-radius: 20px; font-size: 11px; color: var(--text2); }
+
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filter-btn { background: var(--bg3); border: 1px solid var(--border); color: var(--text2); padding: 5px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--blue); color: var(--blue); }
+  .search-box { background: var(--bg3); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 6px; font-size: 13px; width: 220px; outline: none; }
+  .search-box:focus { border-color: var(--blue); }
+
+  .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: var(--bg3); }
+  th { padding: 11px 14px; text-align: right; font-size: 12px; color: var(--text2); font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap; cursor: pointer; user-select: none; }
+  th:hover { color: var(--blue); }
+  td { padding: 10px 14px; border-bottom: 1px solid #21262d; font-size: 13px; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: rgba(88,166,255,0.04); }
+
+  .provider-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .price-cell { font-family: 'Courier New', monospace; }
+  .price-input { color: var(--green); }
+  .price-output { color: var(--orange); }
+  .tier { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .tier-cheap { background: #0f2a1a; color: #3fb950; border: 1px solid #238636; }
+  .tier-mid { background: #2a1f07; color: #d29922; border: 1px solid #9e6a03; }
+  .tier-premium { background: #2a0a0a; color: #f85149; border: 1px solid #da3633; }
+  .tier-free { background: #0a1628; color: #58a6ff; border: 1px solid #1f6feb; }
+  .context-badge { color: var(--text2); font-size: 12px; }
+  .use-tag { display: inline-block; background: var(--bg3); border: 1px solid var(--border); padding: 2px 7px; border-radius: 4px; font-size: 11px; color: var(--text2); margin: 1px; }
+  .new-badge { background: #1f6feb; color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
+
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
+  .calc-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .calc-card h3 { font-size: 15px; margin-bottom: 16px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 5px; }
+  .form-group input, .form-group select { width: 100%; background: var(--bg3); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 6px; font-size: 13px; outline: none; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--blue); }
+  .range-group { display: flex; align-items: center; gap: 12px; }
+  .range-group input[type=range] { flex: 1; accent-color: var(--blue); }
+  .range-value { background: var(--bg3); border: 1px solid var(--border); padding: 4px 10px; border-radius: 5px; font-size: 13px; min-width: 80px; text-align: center; }
+  .calc-results { display: flex; flex-direction: column; gap: 8px; max-height: 560px; overflow-y: auto; }
+  .calc-row { display: flex; justify-content: space-between; align-items: center; background: var(--bg3); border-radius: 6px; padding: 10px 14px; border: 1px solid var(--border); }
+  .calc-row .cost { font-family: monospace; font-size: 14px; font-weight: bold; }
+  .cost.cheap { color: var(--green); } .cost.mid { color: var(--yellow); } .cost.expensive { color: var(--red); }
+  .calc-row.best { border-color: var(--green); background: rgba(63,185,80,0.06); }
+  .best-label { font-size: 10px; color: var(--green); font-weight: bold; }
+
+  .wa-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 20px; }
+  @media (max-width: 900px) { .wa-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .wa-grid { grid-template-columns: 1fr; } }
+  .wa-card { background: var(--bg2); border-radius: 10px; padding: 16px; border: 1px solid var(--border); }
+  .wa-type { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
+  .wa-desc { font-size: 12px; color: var(--text2); margin-bottom: 12px; }
+  .wa-price { font-size: 20px; font-weight: bold; font-family: monospace; }
+  .wa-unit { font-size: 11px; color: var(--text2); }
+  .wa-example { font-size: 11px; color: var(--text2); padding: 2px 0; }
+  .wa-example::before { content: "• "; }
+  .wa-note { background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-size: 13px; color: var(--text2); }
+  .wa-note strong { color: var(--blue); }
+
+  .usecase-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  @media (max-width: 900px) { .usecase-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .usecase-grid { grid-template-columns: 1fr; } }
+  .usecase-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .usecase-card:hover { border-color: var(--blue); }
+  .uc-title { font-size: 14px; font-weight: bold; margin-bottom: 6px; }
+  .uc-rec { font-size: 12px; color: var(--text2); margin-top: 8px; }
+  .uc-rec strong { color: var(--blue); }
+  .uc-cost { font-size: 12px; margin-top: 6px; }
+  .uc-example { background: var(--bg3); border-radius: 6px; padding: 8px 10px; font-size: 11px; color: var(--text2); margin-top: 8px; border-right: 2px solid var(--border); }
+
+  .complexity-level { display: grid; grid-template-columns: 120px 1fr 220px; gap: 16px; align-items: start; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+  @media (max-width: 700px) { .complexity-level { grid-template-columns: 1fr; } }
+  .cl-label { font-size: 15px; font-weight: bold; }
+  .cl-desc { font-size: 13px; color: var(--text2); }
+  .cl-models { display: flex; flex-wrap: wrap; gap: 5px; }
+  .model-pill { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; background: var(--bg3); border: 1px solid var(--border); }
+
+  footer { border-top: 1px solid var(--border); padding: 20px 40px; text-align: center; color: var(--text2); font-size: 12px; }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  .tag-anthropic { background:#2a1500;color:#ffa657;border:1px solid #7c3a00; }
+  .tag-openai { background:#001a0a;color:#3fb950;border:1px solid #0f4a1f; }
+  .tag-google { background:#00102a;color:#58a6ff;border:1px solid #0a2a5e; }
+  .tag-meta { background:#1a0a2a;color:#bc8cff;border:1px solid #4a1a7a; }
+  .tag-deepseek { background:#2a0a00;color:#f85149;border:1px solid #7a1a00; }
+  .tag-alibaba { background:#2a0a00;color:#ffa657;border:1px solid #7c2a00; }
+  .tag-kimi { background:#00152a;color:#58a6ff;border:1px solid #003d7a; }
+  .tag-zhipu { background:#0a1a2a;color:#79c0ff;border:1px solid #1a4a7a; }
+  .tag-other { background:#1a1a2a;color:#8b949e;border:1px solid #30363d; }
+
+  /* ===== CHATBOT ===== */
+  .chat-fab {
+    position: fixed; bottom: 24px; left: 24px; z-index: 200;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: linear-gradient(135deg,#1f6feb,#58a6ff); border: none; cursor: pointer;
+    font-size: 26px; box-shadow: 0 4px 20px rgba(31,111,235,0.4);
+    display: flex; align-items: center; justify-content: center; color: #fff;
+    transition: transform 0.2s;
+  }
+  .chat-fab:hover { transform: scale(1.08); }
+  .chat-panel {
+    position: fixed; bottom: 94px; left: 24px; z-index: 200;
+    width: 400px; max-width: calc(100vw - 48px); height: 560px; max-height: calc(100vh - 130px);
+    background: var(--bg2); border: 1px solid var(--border); border-radius: 14px;
+    display: none; flex-direction: column; overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  }
+  .chat-panel.open { display: flex; }
+  .chat-header { background: var(--bg3); padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .chat-header h3 { font-size: 14px; }
+  .chat-header .sub { font-size: 11px; color: var(--text2); }
+  .chat-settings-btn { background: none; border: none; color: var(--text2); cursor: pointer; font-size: 16px; }
+  .chat-settings { padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--bg); display: none; }
+  .chat-settings.open { display: block; }
+  .chat-settings label { font-size: 11px; color: var(--text2); display: block; margin-bottom: 4px; }
+  .chat-settings input, .chat-settings select { width: 100%; background: var(--bg3); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 6px; font-size: 12px; margin-bottom: 8px; outline: none; direction: ltr; }
+  .chat-settings .hint { font-size: 10px; color: var(--text2); }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 85%; padding: 9px 13px; border-radius: 12px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; }
+  .msg.user { background: #1f6feb; color: #fff; align-self: flex-start; border-bottom-right-radius: 4px; }
+  .msg.bot { background: var(--bg3); border: 1px solid var(--border); align-self: flex-end; border-bottom-left-radius: 4px; }
+  .msg.error { background: rgba(248,81,73,0.12); border: 1px solid rgba(248,81,73,0.4); color: var(--red); align-self: center; font-size: 12px; }
+  .msg.thinking { color: var(--text2); font-style: italic; }
+  .chat-input-row { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); background: var(--bg3); }
+  .chat-input-row textarea { flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 12px; border-radius: 8px; font-size: 13px; resize: none; height: 42px; outline: none; font-family: inherit; }
+  .chat-input-row textarea:focus { border-color: var(--blue); }
+  .chat-send { background: #1f6feb; border: none; color: #fff; border-radius: 8px; padding: 0 16px; cursor: pointer; font-size: 16px; }
+  .chat-send:disabled { opacity: 0.5; cursor: not-allowed; }
+  .chat-suggestions { display: flex; gap: 6px; padding: 0 12px 10px; flex-wrap: wrap; background: var(--bg3); }
+  .chat-suggestion { background: var(--bg); border: 1px solid var(--border); color: var(--text2); font-size: 11px; padding: 4px 10px; border-radius: 12px; cursor: pointer; }
+  .chat-suggestion:hover { border-color: var(--blue); color: var(--blue); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>🤖 مقارنة أسعار نماذج الذكاء الاصطناعي</h1>
+      <p>Claude • GPT • Gemini • DeepSeek • Qwen • Kimi • GLM • Llama + أسعار WhatsApp API لكل رسالة</p>
+    </div>
+    <div class="last-updated">آخر تحديث من المصادر الرسمية: <span id="lastUpdated"></span></div>
+  </div>
+  <nav>
+    <a href="#models" class="active">📊 النماذج</a>
+    <a href="#calculator">🧮 الحاسبة</a>
+    <a href="#whatsapp">💬 WhatsApp API</a>
+    <a href="#usecases">💡 حالات الاستخدام</a>
+    <a href="#complexity">🎯 دليل التعقيد</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- MODELS -->
+  <div class="section" id="models">
+    <div class="section-header">
+      <h2>📊 جدول النماذج</h2>
+      <span class="pill">السعر لكل مليون توكن (USD) — من صفحات التسعير الرسمية</span>
+      <span class="pill" id="modelCountPill"></span>
+    </div>
+
+    <div class="filters">
+      <input type="text" class="search-box" placeholder="🔍 ابحث عن نموذج..." oninput="applyFilters()" id="searchBox" dir="auto">
+      <button class="filter-btn active" data-provider="all" onclick="filterProvider('all',this)">الكل</button>
+      <button class="filter-btn" data-provider="anthropic" onclick="filterProvider('anthropic',this)">Claude</button>
+      <button class="filter-btn" data-provider="openai" onclick="filterProvider('openai',this)">OpenAI</button>
+      <button class="filter-btn" data-provider="google" onclick="filterProvider('google',this)">Google</button>
+      <button class="filter-btn" data-provider="meta" onclick="filterProvider('meta',this)">Meta</button>
+      <button class="filter-btn" data-provider="deepseek" onclick="filterProvider('deepseek',this)">DeepSeek</button>
+      <button class="filter-btn" data-provider="alibaba" onclick="filterProvider('alibaba',this)">Qwen</button>
+      <button class="filter-btn" data-provider="kimi" onclick="filterProvider('kimi',this)">Kimi</button>
+      <button class="filter-btn" data-provider="zhipu" onclick="filterProvider('zhipu',this)">GLM</button>
+      <button class="filter-btn" data-provider="other" onclick="filterProvider('other',this)">أخرى</button>
+      <button class="filter-btn" onclick="filterTier('cheap',this)" style="color:var(--green)">💚 رخيص</button>
+      <button class="filter-btn" onclick="filterTier('mid',this)" style="color:var(--yellow)">💛 متوسط</button>
+      <button class="filter-btn" onclick="filterTier('premium',this)" style="color:var(--red)">❤️ Premium</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th onclick="sortModels('name')">النموذج ↕</th>
+            <th onclick="sortModels('provider')">المزود ↕</th>
+            <th onclick="sortModels('input')">Input $/M ↕</th>
+            <th onclick="sortModels('output')">Output $/M ↕</th>
+            <th onclick="sortModels('context')">Context ↕</th>
+            <th>الفئة</th>
+            <th>أفضل لـ</th>
+            <th>ملاحظات</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <p style="margin-top:10px;color:var(--text2);font-size:12px;">
+      * الأسعار القياسية (بدون Batch أو Caching). معظم المزودين يقدمون خصم 50% عبر Batch API وخصم حتى 90% على الإدخال المخزّن (Prompt Caching).
+    </p>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="section" id="calculator">
+    <div class="section-header">
+      <h2>🧮 حاسبة التكلفة الشهرية</h2>
+      <span class="pill">تُحدّث تلقائياً من بيانات الجدول</span>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-card">
+        <h3>⚙️ إعدادات التطبيق</h3>
+        <div class="form-group">
+          <label>نوع التطبيق</label>
+          <select id="appType" onchange="calculateCosts()">
+            <option value="chatbot">Chatbot بسيط (سؤال + جواب)</option>
+            <option value="rag">RAG / قاعدة معرفة</option>
+            <option value="agent">Agent متعدد الخطوات</option>
+            <option value="summarize">ملخصات ومعالجة نصوص</option>
+            <option value="code">مساعد برمجة</option>
+            <option value="classify">تصنيف وتحليل مشاعر</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>عدد الطلبات في اليوم</label>
+          <div class="range-group">
+            <input type="range" id="reqPerDay" min="10" max="100000" step="10" value="1000" oninput="calculateCosts()">
+            <div class="range-value" id="reqPerDayVal">1,000</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>متوسط توكن الإدخال لكل طلب</label>
+          <div class="range-group">
+            <input type="range" id="inputTokens" min="50" max="100000" step="50" value="500" oninput="calculateCosts()">
+            <div class="range-value" id="inputTokensVal">500</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>متوسط توكن الإخراج لكل طلب</label>
+          <div class="range-group">
+            <input type="range" id="outputTokens" min="50" max="5000" step="50" value="200" oninput="calculateCosts()">
+            <div class="range-value" id="outputTokensVal">200</div>
+          </div>
+        </div>
+        <div style="background:var(--bg3);border-radius:8px;padding:12px;font-size:13px;color:var(--text2)">
+          <div style="margin-bottom:6px;color:var(--text)">📊 ملخص الاستخدام الشهري</div>
+          <div>طلبات: <strong id="monthlyReqs" style="color:var(--blue)"></strong></div>
+          <div>توكن إدخال: <strong id="monthlyInput" style="color:var(--green)"></strong></div>
+          <div>توكن إخراج: <strong id="monthlyOutput" style="color:var(--orange)"></strong></div>
+        </div>
+      </div>
+      <div class="calc-card">
+        <h3>💰 مقارنة التكاليف الشهرية (الأرخص أولاً)</h3>
+        <div class="calc-results" id="calcResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM COMPARE -->
+  <div class="section" id="compare">
+    <div class="section-header">
+      <h2>⚖️ مقارنة مخصصة</h2>
+      <span class="pill">تستخدم نفس افتراضات الاستخدام من الحاسبة أعلاه</span>
+    </div>
+    <div class="filters">
+      <input type="text" class="search-box" placeholder="🔍 ابحث عن نموذج..." oninput="renderCompareList()" id="compareSearchBox" dir="auto">
+      <button class="filter-btn active" data-provider="all" onclick="filterCompareProvider('all',this)">الكل</button>
+      <button class="filter-btn" data-provider="anthropic" onclick="filterCompareProvider('anthropic',this)">Claude</button>
+      <button class="filter-btn" data-provider="openai" onclick="filterCompareProvider('openai',this)">OpenAI</button>
+      <button class="filter-btn" data-provider="google" onclick="filterCompareProvider('google',this)">Google</button>
+      <button class="filter-btn" data-provider="meta" onclick="filterCompareProvider('meta',this)">Meta</button>
+      <button class="filter-btn" data-provider="deepseek" onclick="filterCompareProvider('deepseek',this)">DeepSeek</button>
+      <button class="filter-btn" data-provider="alibaba" onclick="filterCompareProvider('alibaba',this)">Qwen</button>
+      <button class="filter-btn" data-provider="kimi" onclick="filterCompareProvider('kimi',this)">Kimi</button>
+      <button class="filter-btn" data-provider="zhipu" onclick="filterCompareProvider('zhipu',this)">GLM</button>
+      <button class="filter-btn" data-provider="other" onclick="filterCompareProvider('other',this)">أخرى</button>
+      <button class="filter-btn" onclick="filterCompareTier('cheap',this)" style="color:var(--green)">💚 رخيص</button>
+      <button class="filter-btn" onclick="filterCompareTier('mid',this)" style="color:var(--yellow)">💛 متوسط</button>
+      <button class="filter-btn" onclick="filterCompareTier('premium',this)" style="color:var(--red)">❤️ Premium</button>
+      <button class="filter-btn" onclick="clearCompareSelection()">🗑️ إفراغ الاختيار</button>
+    </div>
+    <div id="compareList" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>النموذج</th><th>Input $/M</th><th>Output $/M</th><th>التكلفة الشهرية</th><th></th></tr>
+        </thead>
+        <tbody id="compareResultsBody"></tbody>
+      </table>
+    </div>
+    <p id="compareEmpty" style="color:var(--text2);font-size:13px;margin-top:10px;">اختر نموذجين على الأقل من القائمة أعلاه لعرض المقارنة.</p>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="section" id="whatsapp">
+    <div class="section-header">
+      <h2>💬 WhatsApp Business API — التسعير لكل رسالة</h2>
+      <span class="pill">نموذج Per-Message (ساري منذ يوليو 2025)</span>
+    </div>
+
+    <div class="wa-note">
+      <strong>🔄 النظام الحالي:</strong> ميتا ألغت التسعير القائم على المحادثة (Conversation-based) وانتقلت إلى <strong>الدفع لكل رسالة قالبية يتم تسليمها</strong> (Per delivered template message).
+      السعر يحدده <strong>كود دولة المستلم</strong> وفئة الرسالة — وليس موقع البزنس.
+      الدفع فقط عند <strong>التسليم</strong>: إذا فشل الإرسال أو الرقم ليس على واتساب، لا تدفع.
+      تحديثات الأسعار تصدر فقط في أول يوم من كل ربع سنة (1 يناير / أبريل / يوليو / أكتوبر).
+    </div>
+
+    <div class="wa-note" style="border-color:#ff7b72;">
+      <strong>📅 تحديثات قادمة (مصدر رسمي: Meta for Developers، محدّث 1 يوليو 2026):</strong>
+      <ul style="margin:8px 0 0 0;padding-inline-start:20px;line-height:1.9">
+        <li><strong>1 يوليو 2026:</strong> إطلاق منصة Meta Business Agent — يمكن للشركاء والعملاء المباشرين التكامل معها عبر API.</li>
+        <li><strong>1 أغسطس 2026:</strong> تبدأ ميتا بفرض رسوم على رسائل Meta Business Agent — <strong>لكل توكن</strong> (Prompt + الرد)، بفاتورة شهرية.</li>
+        <li><strong>1 أكتوبر 2026:</strong> تبدأ ميتا بفرض رسوم على رسائل Service (لم تُفرض منذ نوفمبر 2024) وعلى رسائل Utility المُرسَلة رداً على العميل داخل نافذة الـ 24 ساعة (لم تُفرض منذ يوليو 2025) — كلاهما <strong>لكل رسالة</strong> بنفس أسعار الدولة.</li>
+      </ul>
+      <div style="margin-top:8px">قاعدة مهمة: أي رسالة Non-Template تُحتسب <strong>مرة واحدة فقط</strong> — إما كرسالة Meta Business Agent (إن كانت مدعومة به) أو كرسالة Service عادية، وليس كلاهما.</div>
+    </div>
+
+    <div class="wa-grid">
+      <div class="wa-card" style="border-top:3px solid #f85149">
+        <div class="wa-type">📢 Marketing</div>
+        <div class="wa-desc">قوالب ترويجية: عروض، إعلانات، إعادة استهداف. الأغلى — <strong>بدون أي حد مجاني</strong>، وتُحتسب حتى داخل نافذة الـ 24 ساعة.</div>
+        <div class="wa-price" style="color:var(--red)">$0.011 – $0.16</div>
+        <div class="wa-unit">لكل رسالة مُسلّمة (حسب دولة المستلم)</div>
+        <div style="margin-top:10px">
+          <div class="wa-example">عروض وخصومات</div>
+          <div class="wa-example">إعلان منتج جديد</div>
+          <div class="wa-example">تذكير سلة متروكة</div>
+        </div>
+      </div>
+      <div class="wa-card" style="border-top:3px solid #d29922">
+        <div class="wa-type">🔧 Utility</div>
+        <div class="wa-desc">قوالب خدمية مرتبطة بعملية: تأكيد طلب، شحن، فواتير. <strong>مجانية داخل نافذة الـ 24 ساعة المفتوحة</strong>.</div>
+        <div class="wa-price" style="color:var(--yellow)">$0.0008 – $0.055</div>
+        <div class="wa-unit">لكل رسالة مُسلّمة + خصومات حجم شهرية</div>
+        <div style="margin-top:10px">
+          <div class="wa-example">تأكيد الطلب</div>
+          <div class="wa-example">تتبع الشحن</div>
+          <div class="wa-example">إشعار دفع / موعد</div>
+        </div>
+      </div>
+      <div class="wa-card" style="border-top:3px solid #58a6ff">
+        <div class="wa-type">🔐 Authentication</div>
+        <div class="wa-desc">قوالب رموز التحقق OTP. تنبيه: <strong>Authentication-International</strong> (إرسال OTP لدولة مختلفة) قد يكلف حتى 20 ضعف السعر المحلي.</div>
+        <div class="wa-price" style="color:var(--blue)">$0.0008 – $0.055</div>
+        <div class="wa-unit">لكل رسالة مُسلّمة + خصومات حجم</div>
+        <div style="margin-top:10px">
+          <div class="wa-example">رمز تحقق (OTP)</div>
+          <div class="wa-example">تسجيل دخول</div>
+        </div>
+      </div>
+      <div class="wa-card" style="border-top:3px solid #3fb950">
+        <div class="wa-type">🛎️ Service — مجاني حتى 2026‑10‑01</div>
+        <div class="wa-desc">رد شخص (موظف دعم) أو حل AI طرف ثالث على رسالة عميل، دون Meta Business Agent. عندما يراسلك العميل تُفتح <strong>نافذة 24 ساعة</strong> ترد فيها. <strong>اعتباراً من 1 أكتوبر 2026</strong> ستُفرض رسوم <strong>لكل رسالة</strong> بنفس أسعار Utility/Authentication لكل دولة (لم تُفرض رسوم منذ نوفمبر 2024).</div>
+        <div class="wa-price" style="color:var(--green)">$0.00 → لكل رسالة من 2026‑10‑01</div>
+        <div class="wa-unit">حل AI طرف ثالث: رسوم AI منفصلة عن المزوّد + رسوم تسليم من ميتا</div>
+        <div style="margin-top:10px">
+          <div class="wa-example">دعم العملاء</div>
+          <div class="wa-example">الرد على الاستفسارات</div>
+        </div>
+      </div>
+      <div class="wa-card" style="border-top:3px solid #bc8cff">
+        <div class="wa-type">💬 Non-Template (المفهوم العام)</div>
+        <div class="wa-desc">أي رد حر (بدون قالب) على العميل داخل نافذة الـ 24 ساعة. حالياً كل رسائل Non-Template تُصنَّف "Service". مع إطلاق Meta Business Agent (1 يوليو 2026) تنقسم إلى فئتين: <strong>Meta Business Agent</strong> (مدعومة بمنصة ميتا) أو <strong>Service</strong> (شخص أو AI طرف ثالث). <strong>قاعدة الشحن الواحد:</strong> كل رسالة تُحتسب مرة واحدة فقط ضمن إحدى الفئتين، أبداً كلاهما.</div>
+        <div class="wa-price" style="color:var(--purple)">$0.00 → مدفوعة بالكامل من 2026‑10‑01</div>
+        <div class="wa-unit">داخل نافذة الـ 24 ساعة فقط</div>
+      </div>
+      <div class="wa-card" style="border-top:3px solid #ff7b72">
+        <div class="wa-type">🤖 Meta Business Agent (AI) — من 2026‑08‑01</div>
+        <div class="wa-desc">وكيل الذكاء الاصطناعي الخاص بميتا للرد التلقائي على رسائل واتساب. المقياس: <strong>لكل توكن</strong> (استيعاب رسالة العميل + توليد الرد). السعر <strong>موحّد عالمياً $2.00 لكل مليون توكن</strong> (رسوم واحدة من ميتا تشمل الذكاء الاصطناعي — بلا رسوم تسليم منفصلة). الرسالة الواحدة تستهلك عادة 20,000–25,000 توكن ≈ 4–5 سنت. مثال ميتا: استفسار بسيط (4 ردود) ≈ 80K توكن ≈ 16-20 سنت؛ تفاعل معقد (10 ردود) ≈ 250K توكن ≈ 40-50 سنت.</div>
+        <div class="wa-price" style="color:#ff7b72">$2.00 / 1M توكن (موحّد)</div>
+        <div class="wa-unit">≈ 4–5 سنت/رسالة نموذجية — تختلف حسب التعقيد</div>
+      </div>
+      <div class="wa-card" style="border-top:3px solid var(--text2)">
+        <div class="wa-type">🎁 Free Entry Point</div>
+        <div class="wa-desc">إذا وصلك العميل عبر إعلان Click-to-WhatsApp أو زر صفحة فيسبوك ورددت خلال 24 ساعة، تُفتح نافذة <strong>72 ساعة مجانية بالكامل</strong> — تشمل حتى رسائل Marketing.</div>
+        <div class="wa-price" style="color:var(--text)">72 ساعة</div>
+        <div class="wa-unit">كل أنواع الرسائل مجانية</div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:14px;font-size:15px;">🌍 أسعار تقريبية حسب دولة المستلم (لكل رسالة، USD)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>الدولة</th><th>Marketing</th><th>Utility</th><th>Authentication</th><th>Service / Non-Template</th></tr>
+        </thead>
+        <tbody id="waTableBody"></tbody>
+      </table>
+    </div>
+    <p style="margin-top:8px;color:var(--text2);font-size:12px;">
+      * أسعار تقريبية — الأسعار الدقيقة والمحدثة في <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" style="color:var(--blue)">rate card الرسمي من ميتا</a>. مزودو الخدمة (Twilio, 360dialog, Wati...) يضيفون رسوماً فوق أسعار ميتا.
+    </p>
+
+    <!-- WA CALCULATOR -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin-top:20px;">
+      <h3 style="margin-bottom:16px;font-size:15px;">🧮 حاسبة WhatsApp الشهرية (لكل رسالة)</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;">
+        <div class="form-group">
+          <label>دولة المستلمين</label>
+          <select id="waCountry" onchange="calcWA()"></select>
+        </div>
+        <div class="form-group">
+          <label>رسائل Marketing/شهر</label>
+          <input type="number" id="waMkt" value="1000" oninput="calcWA()">
+        </div>
+        <div class="form-group">
+          <label>رسائل Utility/شهر (خارج النافذة)</label>
+          <input type="number" id="waUtil" value="2000" oninput="calcWA()">
+        </div>
+        <div class="form-group">
+          <label>رسائل Authentication/شهر</label>
+          <input type="number" id="waAuth" value="500" oninput="calcWA()">
+        </div>
+        <div class="form-group">
+          <label>ردود Service (داخل النافذة)/شهر</label>
+          <input type="number" id="waSvc" value="3000" oninput="calcWA()">
+        </div>
+      </div>
+      <div id="waResult" style="background:var(--bg3);border-radius:8px;padding:16px;margin-top:6px;font-size:14px;"></div>
+    </div>
+  </div>
+
+  <!-- USE CASES -->
+  <div class="section" id="usecases">
+    <div class="section-header">
+      <h2>💡 حالات الاستخدام والأمثلة</h2>
+      <span class="pill">مع توصيات محدثة 2026</span>
+    </div>
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <div class="uc-title">🤖 Chatbot خدمة عملاء</div>
+        <div><span class="tier tier-cheap">تعقيد منخفض</span></div>
+        <div class="uc-example">User: "ما ساعات عملكم؟"<br>Input: ~200 توكن | Output: ~100 توكن</div>
+        <div class="uc-rec">الموصى: <strong>DeepSeek V4 Flash / GPT-5.4 Nano / Haiku 4.5</strong></div>
+        <div class="uc-cost" style="color:var(--green)">💰 أقل من $2/شهر لـ 10,000 محادثة</div>
+      </div>
+      <div class="usecase-card">
+        <div class="uc-title">📚 RAG — قاعدة معرفة</div>
+        <div><span class="tier tier-mid">تعقيد متوسط</span></div>
+        <div class="uc-example">Context وثائق: ~3000 توكن + سؤال<br>Input: ~3500 | Output: ~300</div>
+        <div class="uc-rec">الموصى: <strong>Gemini 3 Flash / DeepSeek V4 Flash</strong> (context ضخم + caching)</div>
+        <div class="uc-cost" style="color:var(--yellow)">💰 ~$5–15/شهر لـ 5,000 استعلام</div>
+      </div>
+      <div class="usecase-card">
+        <div class="uc-title">💻 مساعد برمجة</div>
+        <div><span class="tier tier-mid">تعقيد متوسط-عالي</span></div>
+        <div class="uc-example">كود + سياق: ~2000 توكن<br>Input: ~2000 | Output: ~800</div>
+        <div class="uc-rec">الموصى: <strong>Claude Sonnet 4.6 / Gemini 3.5 Flash / Kimi K2.6</strong></div>
+        <div class="uc-cost" style="color:var(--yellow)">💰 ~$15–20/شهر لـ 1,000 استعلام</div>
+      </div>
+      <div class="usecase-card">
+        <div class="uc-title">🔬 تحليل بيانات معقد</div>
+        <div><span class="tier tier-premium">تعقيد عالي</span></div>
+        <div class="uc-example">بيانات: ~5000 توكن + تقرير: ~2000<br>Input: ~5000 | Output: ~2000</div>
+        <div class="uc-rec">الموصى: <strong>Claude Opus 4.8 / GPT-5.5</strong></div>
+        <div class="uc-cost" style="color:var(--red)">💰 ~$40/شهر لـ 500 تحليل</div>
+      </div>
+      <div class="usecase-card">
+        <div class="uc-title">🌐 ترجمة محتوى</div>
+        <div><span class="tier tier-cheap">تعقيد منخفض</span></div>
+        <div class="uc-example">مقال: ~1000 توكن ذهاباً وإياباً</div>
+        <div class="uc-rec">الموصى: <strong>Qwen / DeepSeek V4 Flash</strong> (دعم عربي قوي)</div>
+        <div class="uc-cost" style="color:var(--green)">💰 أقل من $1/شهر لـ 1,000 مقالة</div>
+      </div>
+      <div class="usecase-card">
+        <div class="uc-title">🤖 Multi-Step Agent</div>
+        <div><span class="tier tier-premium">تعقيد عالي جداً</span></div>
+        <div class="uc-example">سياق + أدوات: ~8000 توكن لكل خطوة<br>reasoning tokens تُحتسب كـ output!</div>
+        <div class="uc-rec">الموصى: <strong>Claude Opus 4.8 / GPT-5.4</strong></div>
+        <div class="uc-cost" style="color:var(--red)">💰 ~$80–150/شهر لـ 200 مهمة</div>
+      </div>
+      <div class="usecase-card">
+        <div class="uc-title">📊 تصنيف وتحليل مشاعر</div>
+        <div><span class="tier tier-cheap">تعقيد منخفض</span></div>
+        <div class="uc-example">تعليق: ~100 توكن → JSON: ~20 توكن</div>
+        <div class="uc-rec">الموصى: <strong>DeepSeek V4 Flash / Gemini 2.5 Flash-Lite</strong></div>
+        <div class="uc-cost" style="color:var(--green)">💰 أقل من $0.5/شهر لـ 10,000 تعليق</div>
+      </div>
+      <div class="usecase-card">
+        <div class="uc-title">💬 WhatsApp Bot ذكي</div>
+        <div><span class="tier tier-mid">تعقيد متوسط</span></div>
+        <div class="uc-example">العميل يبدأ → نافذة Service مجانية<br>رد الـ AI = فقط تكلفة LLM (~$0.0005/رد)</div>
+        <div class="uc-rec">الأفضل: <strong>Haiku 4.5 أو DeepSeek + نافذة Service المجانية</strong> — تدفع لواتساب $0 على الردود!</div>
+        <div class="uc-cost" style="color:var(--green)">💰 ~$2–5/شهر لـ 5,000 محادثة واردة</div>
+      </div>
+      <div class="usecase-card">
+        <div class="uc-title">📝 توليد محتوى</div>
+        <div><span class="tier tier-mid">تعقيد متوسط</span></div>
+        <div class="uc-example">Prompt: ~500 → مقال: ~2000 توكن</div>
+        <div class="uc-rec">الموصى: <strong>Claude Sonnet 4.6 / GLM-5.2</strong></div>
+        <div class="uc-cost" style="color:var(--yellow)">💰 ~$5–15/شهر لـ 500 مقالة</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLEXITY -->
+  <div class="section" id="complexity">
+    <div class="section-header"><h2>🎯 دليل اختيار النموذج حسب التعقيد</h2></div>
+
+    <div class="complexity-level" style="border-color:#238636">
+      <div><div class="cl-label" style="color:var(--green)">💚 بسيط</div><div style="font-size:12px;color:var(--text2)">$0.1 – $1/M</div></div>
+      <div class="cl-desc"><strong style="color:var(--text)">متى:</strong> تصنيف، استخراج، ترجمة، FAQ، تلخيص قصير. Output أقل من 200 توكن، بدون تفكير متعدد الخطوات.</div>
+      <div class="cl-models">
+        <span class="model-pill" style="color:var(--green)">DeepSeek V4 Flash</span>
+        <span class="model-pill" style="color:var(--green)">GPT-5.4 Nano</span>
+        <span class="model-pill" style="color:var(--green)">Gemini 2.5 Flash-Lite</span>
+        <span class="model-pill" style="color:var(--green)">GLM-4.7-Flash (مجاني)</span>
+      </div>
+    </div>
+    <div class="complexity-level" style="border-color:#9e6a03">
+      <div><div class="cl-label" style="color:var(--yellow)">💛 متوسط</div><div style="font-size:12px;color:var(--text2)">$1 – $10/M</div></div>
+      <div class="cl-desc"><strong style="color:var(--text)">متى:</strong> كتابة محتوى، برمجة، RAG، محادثات متعددة الأدوار، تحليل وثائق. Output 200–1000 توكن.</div>
+      <div class="cl-models">
+        <span class="model-pill" style="color:var(--yellow)">Claude Sonnet 4.6</span>
+        <span class="model-pill" style="color:var(--yellow)">Haiku 4.5</span>
+        <span class="model-pill" style="color:var(--yellow)">GPT-5.4</span>
+        <span class="model-pill" style="color:var(--yellow)">Gemini 3.5 Flash</span>
+        <span class="model-pill" style="color:var(--yellow)">Kimi K2.6</span>
+        <span class="model-pill" style="color:var(--yellow)">GLM-5.2</span>
+      </div>
+    </div>
+    <div class="complexity-level" style="border-color:#da3633">
+      <div><div class="cl-label" style="color:var(--red)">❤️ عالي</div><div style="font-size:12px;color:var(--text2)">$5 – $30/M</div></div>
+      <div class="cl-desc"><strong style="color:var(--text)">متى:</strong> reasoning عميق، agents متعددة الخطوات، رياضيات/كود معقد، تحليل استراتيجي. تنبيه: نماذج reasoning تولّد آلاف توكنات "التفكير" الداخلية وتُحتسب كـ output.</div>
+      <div class="cl-models">
+        <span class="model-pill" style="color:var(--red)">Claude Opus 4.8</span>
+        <span class="model-pill" style="color:var(--red)">GPT-5.5</span>
+        <span class="model-pill" style="color:var(--red)">o3-pro</span>
+        <span class="model-pill" style="color:var(--red)">Gemini 3.1 Pro</span>
+      </div>
+    </div>
+    <div class="complexity-level" style="border-color:#1f6feb">
+      <div><div class="cl-label" style="color:var(--blue)">🆓 مجاني / مفتوح</div><div style="font-size:12px;color:var(--text2)">للتطوير والاستضافة الذاتية</div></div>
+      <div class="cl-desc"><strong style="color:var(--text)">متى:</strong> Prototyping، حجم منخفض، أو استضافة ذاتية للنماذج المفتوحة (Llama, DeepSeek, Qwen, Kimi K2, GLM).</div>
+      <div class="cl-models">
+        <span class="model-pill" style="color:var(--blue)">GLM-4.7-Flash</span>
+        <span class="model-pill" style="color:var(--blue)">Llama (self-host)</span>
+        <span class="model-pill" style="color:var(--blue)">DeepSeek (open)</span>
+        <span class="model-pill" style="color:var(--blue)">Gemini Flash free tier</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>📅 البيانات محدثة من المصادر الرسمية بتاريخ <strong>2 يوليو 2026</strong> |
+  <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic</a> ·
+  <a href="https://developers.openai.com/api/docs/pricing">OpenAI</a> ·
+  <a href="https://ai.google.dev/gemini-api/docs/pricing">Google</a> ·
+  <a href="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek</a> ·
+  <a href="https://platform.moonshot.ai/docs/pricing">Moonshot/Kimi</a> ·
+  <a href="https://docs.z.ai/guides/overview/pricing">Z.AI/GLM</a> ·
+  <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">Meta WhatsApp</a></p>
+  <p style="margin-top:6px;color:#484f58">لتحديث الأسعار: افتح Claude Code في هذا المجلد واطلب "حدّث أسعار النماذج في index.html من المصادر الرسمية وأضف أي نماذج جديدة".</p>
+</footer>
+
+<!-- ===== CHATBOT ===== -->
+<button class="chat-fab" onclick="toggleChat()" title="اسأل عن الأسعار">💬</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div>
+      <h3>🤖 مساعد الأسعار</h3>
+      <div class="sub">يعرف كل أسعار الصفحة ويحسب لك التكاليف</div>
+    </div>
+    <button class="chat-settings-btn" onclick="toggleChatSettings()" title="الإعدادات">⚙️</button>
+  </div>
+  <div class="chat-settings" id="chatSettings">
+    <label>OpenAI API Key (يُحفظ محلياً في متصفحك فقط)</label>
+    <input type="password" id="apiKeyInput" placeholder="sk-..." onchange="saveApiKey()">
+    <label>النموذج</label>
+    <select id="chatModel">
+      <option value="gpt-5.4-mini" selected>GPT-5.4 Mini — رخيص وسريع ($0.75/$4.50)</option>
+      <option value="gpt-5.4">GPT-5.4 — إنتاج ($2.50/$15)</option>
+      <option value="gpt-5.5">GPT-5.5 — flagship ($5/$30)</option>
+    </select>
+    <div class="hint">الأسهل: ضع مفتاحك في ملف config.js (بجانب هذا الملف). أو الصقه هنا ليُحفظ في localStorage. لا يُرسل إلا لـ api.openai.com مباشرة.</div>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">أهلاً! أنا مساعد أسعار الذكاء الاصطناعي 🤖
+أعرف أسعار كل النماذج في هذه الصفحة + تسعير WhatsApp API الجديد لكل رسالة.
+
+اسألني مثلاً:
+• كم يكلفني chatbot يخدم 5000 عميل شهرياً؟
+• قارن Claude Sonnet مع DeepSeek لمساعد برمجة
+• كم تكلفة 10,000 رسالة OTP واتساب للسعودية؟
+
+⚙️ أدخل مفتاح API أولاً من زر الإعدادات.</div>
+  </div>
+  <div class="chat-suggestions">
+    <button class="chat-suggestion" onclick="askSuggestion('كم يكلفني بوت واتساب ذكي يرد على 3000 استفسار شهرياً في السعودية؟')">بوت واتساب 🇸🇦</button>
+    <button class="chat-suggestion" onclick="askSuggestion('ما أرخص نموذج مناسب لتلخيص مقالات عربية؟')">أرخص للتلخيص</button>
+    <button class="chat-suggestion" onclick="askSuggestion('قارن تكلفة Claude Opus 4.8 و GPT-5.5 لمليون توكن إدخال ومئتي ألف إخراج')">مقارنة flagship</button>
+  </div>
+  <div class="chat-input-row">
+    <textarea id="chatInput" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
+    <button class="chat-send" id="chatSendBtn" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+// =====================================================================
+// SINGLE SOURCE OF TRUTH — لإضافة نموذج جديد أضف سطراً هنا فقط.
+// الجدول والحاسبة والتشات بوت كلها تُبنى من هذه البيانات تلقائياً.
+// آخر تحديث من المصادر الرسمية: 2026-07-05
+// =====================================================================
+const DATA_UPDATED = '5 يوليو 2026';
+
+const MODELS = [
+  // Anthropic — platform.claude.com/docs/en/about-claude/pricing
+  { name:'Claude Haiku 4.5',   provider:'anthropic', providerLabel:'Anthropic', input:1.00,  output:5.00,  context:'200K', tier:'mid',     uses:['chatbot','كود سريع','agents خفيفة'], notes:'أفضل سعر/أداء من Claude', isNew:false },
+  { name:'Claude Sonnet 4.6',  provider:'anthropic', providerLabel:'Anthropic', input:3.00,  output:15.00, context:'1M',   tier:'mid',     uses:['كود','تحليل','كتابة','agents'], notes:'حصان العمل — 1M context', isNew:false },
+  { name:'Claude Opus 4.8',    provider:'anthropic', providerLabel:'Anthropic', input:5.00,  output:25.00, context:'1M',   tier:'premium', uses:['تفكير معقد','agents','بحث'], notes:'الأقوى من Anthropic — أرخص بثلث من Opus السابق', isNew:false },
+  { name:'Claude Sonnet 5',    provider:'anthropic', providerLabel:'Anthropic', input:2.00,  output:10.00, context:'1M',   tier:'mid',     uses:['كود','تحليل','agents'], notes:'سعر تعريفي $2/$10 حتى 31 أغسطس 2026، ثم $3/$15', isNew:true },
+  { name:'Claude Fable 5',     provider:'anthropic', providerLabel:'Anthropic', input:10.00, output:50.00, context:'1M',   tier:'premium', uses:['كتابة إبداعية','سرد قصصي'], notes:'موجّه للكتابة والسرد الإبداعي', isNew:true },
+  { name:'Claude Mythos 5',    provider:'anthropic', providerLabel:'Anthropic', input:10.00, output:50.00, context:'1M',   tier:'premium', uses:['تفكير معقد','بحث متقدم'], notes:'توفر محدود (limited availability)', isNew:true },
+
+  // OpenAI — developers.openai.com/api/docs/pricing
+  { name:'GPT-5.4 Nano',       provider:'openai', providerLabel:'OpenAI', input:0.20,  output:1.25,  context:'400K', tier:'cheap',   uses:['تصنيف','استخراج','حجم كبير'], notes:'الأرخص في عائلة GPT-5.4', isNew:true },
+  { name:'GPT-5.4 Mini',       provider:'openai', providerLabel:'OpenAI', input:0.75,  output:4.50,  context:'400K', tier:'cheap',   uses:['chatbot','ملخصات'], notes:'توازن سعر/أداء', isNew:true },
+  { name:'GPT-5',              provider:'openai', providerLabel:'OpenAI', input:1.25,  output:10.00, context:'400K', tier:'mid',     uses:['كود','تحليل','عام'], notes:'ما زال متاحاً بسعر منافس', isNew:false },
+  { name:'GPT-5.4',            provider:'openai', providerLabel:'OpenAI', input:2.50,  output:15.00, context:'1M',   tier:'mid',     uses:['إنتاج','agents','كود'], notes:'الموصى للإنتاج — سعر أعلى فوق 272K context', isNew:true },
+  { name:'GPT-5.5',            provider:'openai', providerLabel:'OpenAI', input:5.00,  output:30.00, context:'1M',   tier:'premium', uses:['reasoning','بحث','agents معقدة'], notes:'flagship أبريل 2026', isNew:true },
+  { name:'o3',                 provider:'openai', providerLabel:'OpenAI', input:2.00,  output:8.00,  context:'200K', tier:'mid',     uses:['رياضيات','reasoning'], notes:'reasoning tokens تُحتسب output', isNew:false },
+  { name:'o4-mini',            provider:'openai', providerLabel:'OpenAI', input:1.10,  output:4.40,  context:'200K', tier:'cheap',   uses:['reasoning رخيص','STEM'], notes:'أرخص reasoning من OpenAI', isNew:false },
+
+  // Google — ai.google.dev/gemini-api/docs/pricing
+  { name:'Gemini 2.5 Flash-Lite', provider:'google', providerLabel:'Google', input:0.10, output:0.40,  context:'1M', tier:'cheap',   uses:['حجم ضخم','تصنيف'], notes:'الأرخص من Google', isNew:false },
+  { name:'Gemini 3.1 Flash-Lite', provider:'google', providerLabel:'Google', input:0.25, output:1.50,  context:'1M', tier:'cheap',   uses:['ملخصات','استخراج'], notes:'جيل 3 الاقتصادي', isNew:true },
+  { name:'Gemini 3 Flash',        provider:'google', providerLabel:'Google', input:0.50, output:3.00,  context:'1M', tier:'cheap',   uses:['RAG','multimodal','سرعة'], notes:'audio input بسعر أعلى', isNew:true },
+  { name:'Gemini 3.5 Flash',      provider:'google', providerLabel:'Google', input:1.50, output:9.00,  context:'1M', tier:'mid',     uses:['كود','agents','تحليل'], notes:'مايو 2026 — يتفوق على 3.1 Pro في الكود بسعر أقل', isNew:true },
+  { name:'Gemini 3.1 Pro',        provider:'google', providerLabel:'Google', input:2.00, output:12.00, context:'1M', tier:'mid',     uses:['تحليل طويل','رؤية','بحث'], notes:'$4 input فوق 200K — لم يعد في الطبقة المجانية منذ أبريل 2026', isNew:true },
+
+  // Meta Llama (مفتوح — الأسعار عبر مزودين مثل Together)
+  { name:'Llama 4 Scout',      provider:'meta', providerLabel:'Meta', input:0.11, output:0.34, context:'10M', tier:'cheap', uses:['context ضخم','RAG'], notes:'مفتوح — 10M context، السعر عبر Together', isNew:false },
+  { name:'Llama 4 Maverick',   provider:'meta', providerLabel:'Meta', input:0.27, output:0.85, context:'1M',  tier:'cheap', uses:['عام','self-host'], notes:'مفتوح المصدر — استضافة ذاتية ممكنة', isNew:false },
+  { name:'Meta Business Agent', provider:'meta', providerLabel:'Meta', input:2.00, output:2.00, context:'—', tier:'mid', uses:['WhatsApp AI','رد تلقائي'], notes:'ليس Llama API — منتج وكيل ذكاء اصطناعي لواتساب، سعر موحّد (blended) من 2026-08-01، راجع قسم WhatsApp API للتفاصيل', isNew:true },
+
+  // DeepSeek — api-docs.deepseek.com
+  { name:'DeepSeek V4 Flash',  provider:'deepseek', providerLabel:'DeepSeek', input:0.14, output:0.28, context:'1M',   tier:'cheap', uses:['كل شيء رخيص','chatbot','ترجمة'], notes:'أرخص API في السوق — cache hit بـ $0.0036/M', isNew:true },
+  { name:'DeepSeek V4 Pro',    provider:'deepseek', providerLabel:'DeepSeek', input:1.74, output:3.48, context:'1M', tier:'mid',   uses:['reasoning','كود'], notes:'deepseek-chat/reasoner القديمة تتوقف 24 يوليو 2026', isNew:true },
+
+  // Alibaba Qwen
+  { name:'Qwen 3.6 Plus',      provider:'alibaba', providerLabel:'Alibaba', input:0.325, output:1.95, context:'1M', tier:'cheap', uses:['chatbot','عربي','ملخصات'], notes:'دعم عربي قوي — سعر Bailian الرسمي (تسعير متدرّج فوق 256K)', isNew:true },
+  { name:'Qwen 3.7 Max',       provider:'alibaba', providerLabel:'Alibaba', input:2.40, output:9.60,  context:'256K', tier:'mid',   uses:['كود','reasoning','عربي'], notes:'ينافس النماذج الغربية في الكود (سعر تقريبي)', isNew:true },
+
+  // Moonshot Kimi
+  { name:'Kimi K2.6',          provider:'kimi', providerLabel:'Moonshot', input:0.95, output:4.00, context:'256K', tier:'cheap', uses:['كود','agents','context طويل'], notes:'مفتوح — caching تلقائي', isNew:true },
+
+  // Zhipu GLM
+  { name:'GLM-4.7-Flash',      provider:'zhipu', providerLabel:'Z.AI', input:0.00, output:0.00, context:'203K', tier:'free', uses:['تطوير','اختبار'], notes:'مجاني بالكامل!', isNew:true },
+  { name:'GLM-5.2',            provider:'zhipu', providerLabel:'Z.AI', input:1.40, output:4.40, context:'1M', tier:'mid', uses:['كود','كتابة','agents'], notes:'flagship مفتوح من Zhipu', isNew:true },
+
+  // Other
+  { name:'MiniMax M2.7',       provider:'other', providerLabel:'MiniMax', input:0.30, output:1.20, context:'200K', tier:'cheap', uses:['chatbot','عام'], notes:'صيني منافس — عبر Together', isNew:true },
+];
+
+// WhatsApp per-message rates (USD تقريبية، حسب دولة المستلم)
+const WA_RATES = [
+  { country:'🇸🇦 السعودية',   mkt:0.0455, util:0.0115, auth:0.0178 },
+  { country:'🇦🇪 الإمارات',   mkt:0.0384, util:0.0157, auth:0.0178 },
+  { country:'🇪🇬 مصر',        mkt:0.0260, util:0.0052, auth:0.0077 },
+  { country:'🇮🇳 الهند',      mkt:0.0107, util:0.0014, auth:0.0014 },
+  { country:'🇺🇸 أمريكا',     mkt:0.0250, util:0.0040, auth:0.0135 },
+  { country:'🇧🇷 البرازيل',   mkt:0.0625, util:0.0080, auth:0.0315 },
+  { country:'🇩🇪 ألمانيا',    mkt:0.1365, util:0.0550, auth:0.0550 },
+  { country:'🇹🇷 تركيا',      mkt:0.0109, util:0.0016, auth:0.0016 },
+  { country:'🇳🇱 هولندا',     mkt:0.1597, util:0.0500, auth:0.0500 },
+  { country:'🌍 باقي العالم', mkt:0.0592, util:0.0130, auth:0.0180 },
+];
+
+// ==================== RENDER TABLE ====================
+const providerTagClass = { anthropic:'tag-anthropic', openai:'tag-openai', google:'tag-google', meta:'tag-meta', deepseek:'tag-deepseek', alibaba:'tag-alibaba', kimi:'tag-kimi', zhipu:'tag-zhipu', other:'tag-other' };
+const providerDot = { anthropic:'#ffa657', openai:'#3fb950', google:'#58a6ff', meta:'#bc8cff', deepseek:'#f85149', alibaba:'#ffa657', kimi:'#58a6ff', zhipu:'#79c0ff', other:'#8b949e' };
+const tierLabel = { cheap:['tier-cheap','رخيص'], mid:['tier-mid','متوسط'], premium:['tier-premium','Premium'], free:['tier-free','مجاني'] };
+
+function priceStr(v) { return v === 0 ? 'مجاني' : '$' + v.toFixed(v < 0.1 ? 3 : 2); }
+
+function renderTable(list) {
+  document.getElementById('tableBody').innerHTML = list.map(m => {
+    const [tc, tl] = tierLabel[m.tier];
+    return `<tr>
+      <td><strong>${m.name}</strong>${m.isNew ? '<span class="new-badge">جديد</span>' : ''}</td>
+      <td><span class="provider-badge ${providerTagClass[m.provider]}"><span class="dot" style="background:${providerDot[m.provider]}"></span>${m.providerLabel}</span></td>
+      <td class="price-cell price-input">${priceStr(m.input)}</td>
+      <td class="price-cell price-output">${priceStr(m.output)}</td>
+      <td class="context-badge">${m.context}</td>
+      <td><span class="tier ${tc}">${tl}</span></td>
+      <td>${m.uses.map(u => `<span class="use-tag">${u}</span>`).join('')}</td>
+      <td style="color:var(--text2);font-size:12px;">${m.notes}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('modelCountPill').textContent = list.length + ' نموذج';
+}
+
+// ==================== FILTER / SORT ====================
+let activeProvider = 'all', activeTier = null, sortKey = null, sortAsc = true;
+
+function parseCtx(s) { const n = parseFloat(s); return s.includes('M') ? n * 1000 : n; }
+
+function currentList() {
+  const search = (document.getElementById('searchBox').value || '').toLowerCase();
+  let list = MODELS.filter(m =>
+    (activeProvider === 'all' || m.provider === activeProvider) &&
+    (!activeTier || m.tier === activeTier) &&
+    (!search || (m.name + m.providerLabel + m.uses.join(' ') + m.notes).toLowerCase().includes(search))
+  );
+  if (sortKey) {
+    list = [...list].sort((a, b) => {
+      let av = a[sortKey], bv = b[sortKey];
+      if (sortKey === 'context') { av = parseCtx(a.context); bv = parseCtx(b.context); }
+      if (typeof av === 'string') return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+      return sortAsc ? av - bv : bv - av;
+    });
+  }
+  return list;
+}
+function applyFilters() { renderTable(currentList()); }
+function filterProvider(p, btn) {
+  activeProvider = p;
+  document.querySelectorAll('.filter-btn[data-provider]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+function filterTier(t, btn) {
+  if (activeTier === t) { activeTier = null; btn.classList.remove('active'); }
+  else {
+    activeTier = t;
+    document.querySelectorAll('.filter-btn:not([data-provider])').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  applyFilters();
+}
+function sortModels(key) {
+  if (sortKey === key) sortAsc = !sortAsc; else { sortKey = key; sortAsc = true; }
+  applyFilters();
+}
+
+// ==================== COST CALCULATOR ====================
+function fmt(n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function fmtBig(n) { if (n >= 1e6) return (n/1e6).toFixed(1)+'M'; if (n >= 1e3) return (n/1e3).toFixed(1)+'K'; return String(n); }
+
+function calculateCosts() {
+  const reqDay = +document.getElementById('reqPerDay').value;
+  const inTok = +document.getElementById('inputTokens').value;
+  const outTok = +document.getElementById('outputTokens').value;
+  document.getElementById('reqPerDayVal').textContent = reqDay.toLocaleString();
+  document.getElementById('inputTokensVal').textContent = inTok.toLocaleString();
+  document.getElementById('outputTokensVal').textContent = outTok.toLocaleString();
+
+  const mult = { chatbot:1, rag:2.5, agent:5, summarize:2, code:3, classify:0.5 }[document.getElementById('appType').value] || 1;
+  const reqMonth = reqDay * 30;
+  const monthlyIn = reqMonth * inTok * mult, monthlyOut = reqMonth * outTok * mult;
+  window.__monthlyIn = monthlyIn;
+  window.__monthlyOut = monthlyOut;
+
+  document.getElementById('monthlyReqs').textContent = fmtBig(reqMonth);
+  document.getElementById('monthlyInput').textContent = fmtBig(monthlyIn);
+  document.getElementById('monthlyOutput').textContent = fmtBig(monthlyOut);
+
+  const costs = MODELS.map(m => ({ name: m.name, cost: monthlyIn/1e6*m.input + monthlyOut/1e6*m.output }))
+    .sort((a, b) => a.cost - b.cost);
+
+  document.getElementById('calcResults').innerHTML = costs.map((c, i) => {
+    const cls = c.cost < 5 ? 'cheap' : c.cost < 50 ? 'mid' : 'expensive';
+    return `<div class="calc-row ${i===0?'best':''}">
+      <div><div>${c.name}</div>${i===0?'<div class="best-label">⭐ الأرخص</div>':''}</div>
+      <div class="cost ${cls}">$${fmt(c.cost)}/شهر</div>
+    </div>`;
+  }).join('');
+
+  updateComparison();
+}
+
+// ==================== CUSTOM COMPARE ====================
+let compareProviderFilter = 'all';
+let compareTierFilter = null;
+const compareSelected = new Set();
+
+function renderCompareList() {
+  const q = (document.getElementById('compareSearchBox')?.value || '').toLowerCase();
+  const list = MODELS.filter(m => {
+    const matchesProvider = compareProviderFilter === 'all' || m.provider === compareProviderFilter;
+    const matchesTier = !compareTierFilter || m.tier === compareTierFilter;
+    const matchesSearch = m.name.toLowerCase().includes(q) || m.providerLabel.toLowerCase().includes(q);
+    return matchesProvider && matchesTier && matchesSearch;
+  });
+
+  document.getElementById('compareList').innerHTML = list.map(m => {
+    const checked = compareSelected.has(m.name) ? 'checked' : '';
+    return `<label style="display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13px;">
+      <input type="checkbox" ${checked} onchange="toggleCompareModel('${m.name.replace(/'/g,"\\'")}')">
+      ${m.name}
+    </label>`;
+  }).join('') || '<span style="color:var(--text2);font-size:13px;">لا توجد نماذج مطابقة</span>';
+}
+
+function filterCompareProvider(p, btn) {
+  compareProviderFilter = p;
+  btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCompareList();
+}
+
+function filterCompareTier(t, btn) {
+  compareTierFilter = compareTierFilter === t ? null : t;
+  btn.parentElement.querySelectorAll('.filter-btn').forEach(b => { if (b.dataset.provider === undefined) b.classList.remove('active'); });
+  if (compareTierFilter) btn.classList.add('active');
+  renderCompareList();
+}
+
+function toggleCompareModel(name) {
+  if (compareSelected.has(name)) compareSelected.delete(name);
+  else compareSelected.add(name);
+  updateComparison();
+}
+
+function clearCompareSelection() {
+  compareSelected.clear();
+  renderCompareList();
+  updateComparison();
+}
+
+function updateComparison() {
+  const monthlyIn = window.__monthlyIn || 0, monthlyOut = window.__monthlyOut || 0;
+  const selected = MODELS.filter(m => compareSelected.has(m.name))
+    .map(m => ({ ...m, cost: monthlyIn/1e6*m.input + monthlyOut/1e6*m.output }))
+    .sort((a, b) => a.cost - b.cost);
+
+  const tbody = document.getElementById('compareResultsBody');
+  const empty = document.getElementById('compareEmpty');
+  if (selected.length < 2) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  const min = selected[0].cost;
+  tbody.innerHTML = selected.map(m => {
+    const cls = m.cost < 5 ? 'cheap' : m.cost < 50 ? 'mid' : 'expensive';
+    return `<tr>
+      <td>${m.name}${m.cost === min ? ' <span class="best-label">⭐ الأرخص</span>' : ''}</td>
+      <td>$${m.input.toFixed(2)}</td>
+      <td>$${m.output.toFixed(2)}</td>
+      <td class="cost ${cls}">$${fmt(m.cost)}/شهر</td>
+      <td><button class="filter-btn" onclick="toggleCompareModel('${m.name.replace(/'/g,"\\'")}');renderCompareList();">✕ إزالة</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ==================== WHATSAPP ====================
+function renderWA() {
+  document.getElementById('waTableBody').innerHTML = WA_RATES.map(r =>
+    `<tr><td>${r.country}</td>
+     <td class="price-cell" style="color:var(--red)">$${r.mkt.toFixed(4)}</td>
+     <td class="price-cell" style="color:var(--yellow)">$${r.util.toFixed(4)}</td>
+     <td class="price-cell" style="color:var(--blue)">$${r.auth.toFixed(4)}</td>
+     <td class="price-cell" style="color:var(--green)">مجاني</td></tr>`
+  ).join('');
+  document.getElementById('waCountry').innerHTML = WA_RATES.map((r, i) => `<option value="${i}">${r.country}</option>`).join('');
+}
+
+function calcWA() {
+  const r = WA_RATES[+document.getElementById('waCountry').value];
+  const mkt = +document.getElementById('waMkt').value || 0;
+  const util = +document.getElementById('waUtil').value || 0;
+  const auth = +document.getElementById('waAuth').value || 0;
+  const svc = +document.getElementById('waSvc').value || 0;
+  const mktCost = mkt*r.mkt, utilCost = util*r.util, authCost = auth*r.auth;
+  const total = mktCost + utilCost + authCost;
+  document.getElementById('waResult').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;">
+      <div>Marketing (${mkt.toLocaleString()}): <strong style="color:var(--red)">$${fmt(mktCost)}</strong></div>
+      <div>Utility (${util.toLocaleString()}): <strong style="color:var(--yellow)">$${fmt(utilCost)}</strong></div>
+      <div>Authentication (${auth.toLocaleString()}): <strong style="color:var(--blue)">$${fmt(authCost)}</strong></div>
+      <div>Service (${svc.toLocaleString()}): <strong style="color:var(--green)">$0.00 مجاني</strong></div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:10px;font-size:15px;">
+      الإجمالي الشهري: <strong style="font-size:20px;">$${fmt(total)}</strong>
+      <span style="color:var(--text2);font-size:12px;margin-right:10px;">— الدفع فقط على الرسائل المُسلّمة فعلياً</span>
+    </div>`;
+}
+
+// ==================== CHATBOT ====================
+function buildSystemPrompt() {
+  const modelsTxt = MODELS.map(m =>
+    `${m.name} (${m.providerLabel}): input $${m.input}/M, output $${m.output}/M, context ${m.context}, فئة ${m.tier}, أفضل لـ: ${m.uses.join('،')}. ${m.notes}`
+  ).join('\n');
+  const waTxt = WA_RATES.map(r => `${r.country}: Marketing $${r.mkt}, Utility $${r.util}, Auth $${r.auth} لكل رسالة مُسلّمة`).join('\n');
+  return `أنت مساعد متخصص في أسعار نماذج الذكاء الاصطناعي وأسعار WhatsApp Business API. أجب بالعربية (أو بلغة المستخدم) بإيجاز ودقة، وأظهر خطوات الحساب.
+
+## بيانات أسعار النماذج (لكل مليون توكن USD، محدثة ${DATA_UPDATED} من المصادر الرسمية):
+${modelsTxt}
+
+## قواعد حساب تكلفة LLM:
+- التكلفة = (توكنات الإدخال ÷ 1,000,000 × سعر input) + (توكنات الإخراج ÷ 1,000,000 × سعر output)
+- تقدير التوكنات: الكلمة الإنجليزية ≈ 1.3 توكن، الكلمة العربية ≈ 2-3 توكنات، الصفحة ≈ 500 توكن
+- Batch API: خصم 50% لدى معظم المزودين. Prompt Caching: خصم حتى 90% على الإدخال المكرر
+- نماذج reasoning (o3, GPT-5.5, Opus...) تولّد آلاف توكنات تفكير داخلية تُحتسب كـ output — قد تضاعف التكلفة
+- تعقيد بسيط (تصنيف/FAQ) → نموذج رخيص. متوسط (كود/RAG) → متوسط. عالي (agents/reasoning) → premium
+
+## أسعار WhatsApp Business API (نظام per-message منذ يوليو 2025):
+- الدفع لكل رسالة قالبية مُسلّمة، حسب دولة المستلم. لا دفع عند فشل التسليم.
+- Service (رد على العميل داخل نافذة 24 ساعة): مجاني بالكامل، والنافذة تتجدد مع كل رسالة من العميل
+- Non-template (رسائل حرة): مسموحة فقط داخل النافذة ومجانية. قوالب Utility داخل النافذة مجانية أيضاً
+- Marketing وAuthentication تُحتسب دائماً حتى داخل النافذة. Marketing بلا حد مجاني
+- Free Entry Point: عميل من إعلان Click-to-WhatsApp → نافذة 72 ساعة مجانية بالكامل
+- Authentication-International قد يكلف حتى 20× السعر المحلي
+- خصومات حجم شهرية على Utility وAuthentication
+- الأسعار تقريبية وBSPs (Twilio, 360dialog...) تضيف رسوماً فوق أسعار ميتا
+أسعار الدول:
+${waTxt}
+
+## بوت واتساب ذكي: التكلفة = رسائل واتساب القالبية فقط + تكلفة LLM لكل الردود. ردود Service مجانية على واتساب فتكلفتها هي تكلفة LLM فقط.
+
+كن عملياً: أعطِ رقماً نهائياً واضحاً وتوصية بنموذج محدد.`;
+}
+
+let chatHistory = [];
+
+function toggleChat() {
+  const p = document.getElementById('chatPanel');
+  p.classList.toggle('open');
+  if (p.classList.contains('open') && !getApiKey()) {
+    document.getElementById('chatSettings').classList.add('open');
+  }
+}
+function getApiKey() {
+  return (window.OPENAI_API_KEY && window.OPENAI_API_KEY.trim()) || localStorage.getItem('openai_api_key') || '';
+}
+function toggleChatSettings() { document.getElementById('chatSettings').classList.toggle('open'); }
+function saveApiKey() {
+  const k = document.getElementById('apiKeyInput').value.trim();
+  if (k) {
+    localStorage.setItem('openai_api_key', k);
+    addMsg('bot', '✅ تم حفظ المفتاح محلياً. اسألني أي شيء!');
+    document.getElementById('chatSettings').classList.remove('open');
+  }
+}
+function askSuggestion(q) { document.getElementById('chatInput').value = q; sendChat(); }
+
+function addMsg(role, text) {
+  const el = document.createElement('div');
+  el.className = 'msg ' + role;
+  el.textContent = text;
+  document.getElementById('chatMessages').appendChild(el);
+  el.scrollIntoView({ behavior: 'smooth' });
+  return el;
+}
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const key = getApiKey();
+  if (!key) {
+    document.getElementById('chatSettings').classList.add('open');
+    addMsg('error', 'أدخل مفتاح OpenAI API أولاً في config.js أو من الإعدادات ⚙️');
+    return;
+  }
+  input.value = '';
+  addMsg('user', text);
+  chatHistory.push({ role: 'user', content: text });
+  const btn = document.getElementById('chatSendBtn');
+  btn.disabled = true;
+  const thinking = addMsg('bot', '⏳ يفكر...');
+  thinking.classList.add('thinking');
+
+  try {
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'Authorization': 'Bearer ' + key
+      },
+      body: JSON.stringify({
+        model: document.getElementById('chatModel').value,
+        max_completion_tokens: 4000,
+        messages: [{ role: 'system', content: buildSystemPrompt() }, ...chatHistory.slice(-12)]
+      })
+    });
+    const data = await res.json();
+    thinking.remove();
+    if (!res.ok) {
+      const errMsg = (data && data.error && data.error.message) || res.statusText;
+      addMsg('error', 'خطأ من API: ' + errMsg + (res.status === 401 ? '\nتحقق من المفتاح في الإعدادات ⚙️' : ''));
+      chatHistory.pop();
+    } else {
+      const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+      addMsg('bot', reply);
+      chatHistory.push({ role: 'assistant', content: reply });
+    }
+  } catch (e) {
+    thinking.remove();
+    addMsg('error', 'فشل الاتصال: ' + e.message + '\nتأكد من اتصال الإنترنت.');
+    chatHistory.pop();
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ==================== INIT ====================
+window.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('lastUpdated').textContent = DATA_UPDATED;
+  renderTable(MODELS);
+  renderCompareList();
+  calculateCosts();
+  renderWA();
+  calcWA();
+  const savedKey = getApiKey();
+  if (savedKey) document.getElementById('apiKeyInput').value = savedKey;
+});
+</script>
+</body>
+</html>
