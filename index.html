@@ -34,13 +34,30 @@
   .section-header h2 { font-size: 18px; }
   .pill { background: var(--bg3); border: 1px solid var(--border); padding: 2px 10px; border-radius: 20px; font-size: 11px; color: var(--text2); }
 
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  details.section { border: 1px solid var(--border); border-radius: 10px; padding: 0 18px; background: var(--bg2); }
+  details.section[open] { padding-bottom: 18px; }
+  details.section summary.section-header { cursor: pointer; list-style: none; margin-bottom: 0; padding: 16px 0; }
+  details.section summary.section-header::-webkit-details-marker { display: none; }
+  details.section summary.section-header::after { content: '▾'; margin-inline-start: auto; color: var(--text2); transition: transform .15s; font-size: 12px; }
+  details.section[open] summary.section-header::after { transform: rotate(180deg); }
+  details.section[open] summary.section-header { border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+
+  .filters-group { margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .filter-btn { background: var(--bg3); border: 1px solid var(--border); color: var(--text2); padding: 5px 14px; border-radius: 6px; cursor: pointer; font-size: 12px; }
   .filter-btn:hover, .filter-btn.active { border-color: var(--blue); color: var(--blue); }
+  .filter-btn.active-fav { border-color: var(--yellow); color: var(--yellow); }
+  .filter-label { font-size: 12px; color: var(--text2); }
   .search-box { background: var(--bg3); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 6px; font-size: 13px; width: 220px; outline: none; }
   .search-box:focus { border-color: var(--blue); }
+  .sort-arrow { font-size: 10px; color: var(--text2); }
+  th.sorted .sort-arrow { color: var(--blue); }
+  .fav-star { cursor: pointer; font-size: 15px; color: var(--text2); user-select: none; }
+  .fav-star.active { color: var(--yellow); }
 
   .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  .scroll-hint { display: none; align-items: center; gap: 6px; color: var(--text2); font-size: 12px; margin-bottom: 8px; }
+  @media (max-width: 700px) { .scroll-hint { display: flex; } }
   table { width: 100%; border-collapse: collapse; }
   thead { background: var(--bg3); }
   th { padding: 11px 14px; text-align: right; font-size: 12px; color: var(--text2); font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap; cursor: pointer; user-select: none; }
@@ -62,6 +79,8 @@
   .context-badge { color: var(--text2); font-size: 12px; }
   .use-tag { display: inline-block; background: var(--bg3); border: 1px solid var(--border); padding: 2px 7px; border-radius: 4px; font-size: 11px; color: var(--text2); margin: 1px; }
   .new-badge { background: #1f6feb; color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
+  .price-down-badge { background: rgba(63,185,80,0.15); color: var(--green); border: 1px solid var(--green); font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle; white-space: nowrap; }
+  .price-soon-badge { background: rgba(210,153,34,0.15); color: var(--yellow); border: 1px solid var(--yellow); font-size: 10px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle; white-space: nowrap; }
 
   .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   @media (max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
@@ -84,6 +103,9 @@
   .wa-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 20px; }
   @media (max-width: 900px) { .wa-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .wa-grid { grid-template-columns: 1fr; } }
+  .wa-grid-4 { grid-template-columns: repeat(4,1fr); }
+  @media (max-width: 900px) { .wa-grid-4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .wa-grid-4 { grid-template-columns: 1fr; } }
   .wa-card { background: var(--bg2); border-radius: 10px; padding: 16px; border: 1px solid var(--border); }
   .wa-type { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
   .wa-desc { font-size: 12px; color: var(--text2); margin-bottom: 12px; }
@@ -181,7 +203,9 @@
   <nav>
     <a href="#models" class="active">📊 النماذج</a>
     <a href="#calculator">🧮 الحاسبة</a>
+    <a href="#compare">⚖️ المقارنة</a>
     <a href="#whatsapp">💬 WhatsApp API</a>
+    <a href="#elevenlabs">🎙️ ElevenLabs</a>
     <a href="#usecases">💡 حالات الاستخدام</a>
     <a href="#complexity">🎯 دليل التعقيد</a>
   </nav>
@@ -197,32 +221,41 @@
       <span class="pill" id="modelCountPill"></span>
     </div>
 
-    <div class="filters">
-      <input type="text" class="search-box" placeholder="🔍 ابحث عن نموذج..." oninput="applyFilters()" id="searchBox" dir="auto">
-      <button class="filter-btn active" data-provider="all" onclick="filterProvider('all',this)">الكل</button>
-      <button class="filter-btn" data-provider="anthropic" onclick="filterProvider('anthropic',this)">Claude</button>
-      <button class="filter-btn" data-provider="openai" onclick="filterProvider('openai',this)">OpenAI</button>
-      <button class="filter-btn" data-provider="google" onclick="filterProvider('google',this)">Google</button>
-      <button class="filter-btn" data-provider="meta" onclick="filterProvider('meta',this)">Meta</button>
-      <button class="filter-btn" data-provider="deepseek" onclick="filterProvider('deepseek',this)">DeepSeek</button>
-      <button class="filter-btn" data-provider="alibaba" onclick="filterProvider('alibaba',this)">Qwen</button>
-      <button class="filter-btn" data-provider="kimi" onclick="filterProvider('kimi',this)">Kimi</button>
-      <button class="filter-btn" data-provider="zhipu" onclick="filterProvider('zhipu',this)">GLM</button>
-      <button class="filter-btn" data-provider="other" onclick="filterProvider('other',this)">أخرى</button>
-      <button class="filter-btn" onclick="filterTier('cheap',this)" style="color:var(--green)">💚 رخيص</button>
-      <button class="filter-btn" onclick="filterTier('mid',this)" style="color:var(--yellow)">💛 متوسط</button>
-      <button class="filter-btn" onclick="filterTier('premium',this)" style="color:var(--red)">❤️ Premium</button>
+    <div class="filters-group">
+      <div class="filters">
+        <input type="text" class="search-box" placeholder="🔍 ابحث عن نموذج..." oninput="applyFilters()" id="searchBox" dir="auto">
+        <button class="filter-btn active" data-provider="all" onclick="filterProvider('all',this)">الكل</button>
+        <button class="filter-btn" data-provider="anthropic" onclick="filterProvider('anthropic',this)">Claude</button>
+        <button class="filter-btn" data-provider="openai" onclick="filterProvider('openai',this)">OpenAI</button>
+        <button class="filter-btn" data-provider="google" onclick="filterProvider('google',this)">Google</button>
+        <button class="filter-btn" data-provider="meta" onclick="filterProvider('meta',this)">Meta</button>
+        <button class="filter-btn" data-provider="deepseek" onclick="filterProvider('deepseek',this)">DeepSeek</button>
+        <button class="filter-btn" data-provider="alibaba" onclick="filterProvider('alibaba',this)">Qwen</button>
+        <button class="filter-btn" data-provider="kimi" onclick="filterProvider('kimi',this)">Kimi</button>
+        <button class="filter-btn" data-provider="zhipu" onclick="filterProvider('zhipu',this)">GLM</button>
+        <button class="filter-btn" data-provider="other" onclick="filterProvider('other',this)">أخرى</button>
+      </div>
+      <div class="filters">
+        <span class="filter-label">الفئة:</span>
+        <button class="filter-btn" data-tier="cheap" onclick="filterTier('cheap',this)" style="color:var(--green)">💚 رخيص</button>
+        <button class="filter-btn" data-tier="mid" onclick="filterTier('mid',this)" style="color:var(--yellow)">💛 متوسط</button>
+        <button class="filter-btn" data-tier="premium" onclick="filterTier('premium',this)" style="color:var(--red)">❤️ Premium</button>
+        <button class="filter-btn" id="favFilterBtn" onclick="filterFavorites(this)" style="color:var(--yellow)">⭐ المفضلة</button>
+        <button class="filter-btn" onclick="copyShareLink(this)" style="margin-inline-start:auto">🔗 نسخ رابط المشاركة</button>
+      </div>
     </div>
 
+    <div class="scroll-hint">⇠ مرر يميناً ويساراً لعرض كل الأعمدة ⇢</div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th onclick="sortModels('name')">النموذج ↕</th>
-            <th onclick="sortModels('provider')">المزود ↕</th>
-            <th onclick="sortModels('input')">Input $/M ↕</th>
-            <th onclick="sortModels('output')">Output $/M ↕</th>
-            <th onclick="sortModels('context')">Context ↕</th>
+            <th style="width:28px"></th>
+            <th onclick="sortModels('name')">النموذج <span class="sort-arrow" data-key="name">↕</span></th>
+            <th onclick="sortModels('provider')">المزود <span class="sort-arrow" data-key="provider">↕</span></th>
+            <th onclick="sortModels('input')">Input $/M <span class="sort-arrow" data-key="input">↕</span></th>
+            <th onclick="sortModels('output')">Output $/M <span class="sort-arrow" data-key="output">↕</span></th>
+            <th onclick="sortModels('context')">Context <span class="sort-arrow" data-key="context">↕</span></th>
             <th>الفئة</th>
             <th>أفضل لـ</th>
             <th>ملاحظات</th>
@@ -286,6 +319,14 @@
       </div>
       <div class="calc-card">
         <h3>💰 مقارنة التكاليف الشهرية (الأرخص أولاً)</h3>
+        <div class="form-group" style="max-width:220px;margin-bottom:14px;">
+          <label>عرض التكلفة بعملة</label>
+          <select id="calcCurrency" onchange="calculateCosts()">
+            <option value="USD">USD ($)</option>
+            <option value="JOD">JOD (د.أ) — سعر تقريبي</option>
+            <option value="SAR">SAR (ر.س) — سعر تقريبي</option>
+          </select>
+        </div>
         <div class="calc-results" id="calcResults"></div>
       </div>
     </div>
@@ -297,24 +338,30 @@
       <h2>⚖️ مقارنة مخصصة</h2>
       <span class="pill">تستخدم نفس افتراضات الاستخدام من الحاسبة أعلاه</span>
     </div>
-    <div class="filters">
-      <input type="text" class="search-box" placeholder="🔍 ابحث عن نموذج..." oninput="renderCompareList()" id="compareSearchBox" dir="auto">
-      <button class="filter-btn active" data-provider="all" onclick="filterCompareProvider('all',this)">الكل</button>
-      <button class="filter-btn" data-provider="anthropic" onclick="filterCompareProvider('anthropic',this)">Claude</button>
-      <button class="filter-btn" data-provider="openai" onclick="filterCompareProvider('openai',this)">OpenAI</button>
-      <button class="filter-btn" data-provider="google" onclick="filterCompareProvider('google',this)">Google</button>
-      <button class="filter-btn" data-provider="meta" onclick="filterCompareProvider('meta',this)">Meta</button>
-      <button class="filter-btn" data-provider="deepseek" onclick="filterCompareProvider('deepseek',this)">DeepSeek</button>
-      <button class="filter-btn" data-provider="alibaba" onclick="filterCompareProvider('alibaba',this)">Qwen</button>
-      <button class="filter-btn" data-provider="kimi" onclick="filterCompareProvider('kimi',this)">Kimi</button>
-      <button class="filter-btn" data-provider="zhipu" onclick="filterCompareProvider('zhipu',this)">GLM</button>
-      <button class="filter-btn" data-provider="other" onclick="filterCompareProvider('other',this)">أخرى</button>
-      <button class="filter-btn" onclick="filterCompareTier('cheap',this)" style="color:var(--green)">💚 رخيص</button>
-      <button class="filter-btn" onclick="filterCompareTier('mid',this)" style="color:var(--yellow)">💛 متوسط</button>
-      <button class="filter-btn" onclick="filterCompareTier('premium',this)" style="color:var(--red)">❤️ Premium</button>
-      <button class="filter-btn" onclick="clearCompareSelection()">🗑️ إفراغ الاختيار</button>
+    <div class="filters-group">
+      <div class="filters">
+        <input type="text" class="search-box" placeholder="🔍 ابحث عن نموذج..." oninput="renderCompareList()" id="compareSearchBox" dir="auto">
+        <button class="filter-btn active" data-provider="all" onclick="filterCompareProvider('all',this)">الكل</button>
+        <button class="filter-btn" data-provider="anthropic" onclick="filterCompareProvider('anthropic',this)">Claude</button>
+        <button class="filter-btn" data-provider="openai" onclick="filterCompareProvider('openai',this)">OpenAI</button>
+        <button class="filter-btn" data-provider="google" onclick="filterCompareProvider('google',this)">Google</button>
+        <button class="filter-btn" data-provider="meta" onclick="filterCompareProvider('meta',this)">Meta</button>
+        <button class="filter-btn" data-provider="deepseek" onclick="filterCompareProvider('deepseek',this)">DeepSeek</button>
+        <button class="filter-btn" data-provider="alibaba" onclick="filterCompareProvider('alibaba',this)">Qwen</button>
+        <button class="filter-btn" data-provider="kimi" onclick="filterCompareProvider('kimi',this)">Kimi</button>
+        <button class="filter-btn" data-provider="zhipu" onclick="filterCompareProvider('zhipu',this)">GLM</button>
+        <button class="filter-btn" data-provider="other" onclick="filterCompareProvider('other',this)">أخرى</button>
+      </div>
+      <div class="filters">
+        <span class="filter-label">الفئة:</span>
+        <button class="filter-btn" data-tier="cheap" onclick="filterCompareTier('cheap',this)" style="color:var(--green)">💚 رخيص</button>
+        <button class="filter-btn" data-tier="mid" onclick="filterCompareTier('mid',this)" style="color:var(--yellow)">💛 متوسط</button>
+        <button class="filter-btn" data-tier="premium" onclick="filterCompareTier('premium',this)" style="color:var(--red)">❤️ Premium</button>
+        <button class="filter-btn" onclick="clearCompareSelection()" style="margin-inline-start:auto">🗑️ إفراغ الاختيار</button>
+      </div>
     </div>
     <div id="compareList" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;"></div>
+    <div class="scroll-hint">⇠ مرر يميناً ويساراً لعرض كل الأعمدة ⇢</div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -327,11 +374,11 @@
   </div>
 
   <!-- WHATSAPP -->
-  <div class="section" id="whatsapp">
-    <div class="section-header">
+  <details class="section" id="whatsapp">
+    <summary class="section-header">
       <h2>💬 WhatsApp Business API — التسعير لكل رسالة</h2>
       <span class="pill">نموذج Per-Message (ساري منذ يوليو 2025)</span>
-    </div>
+    </summary>
 
     <div class="wa-note">
       <strong>🔄 النظام الحالي:</strong> ميتا ألغت التسعير القائم على المحادثة (Conversation-based) وانتقلت إلى <strong>الدفع لكل رسالة قالبية يتم تسليمها</strong> (Per delivered template message).
@@ -414,6 +461,7 @@
     </div>
 
     <h3 style="margin-bottom:14px;font-size:15px;">🌍 أسعار تقريبية حسب دولة المستلم (لكل رسالة، USD)</h3>
+    <div class="scroll-hint">⇠ مرر يميناً ويساراً لعرض كل الأعمدة ⇢</div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -453,14 +501,198 @@
       </div>
       <div id="waResult" style="background:var(--bg3);border-radius:8px;padding:16px;margin-top:6px;font-size:14px;"></div>
     </div>
-  </div>
+  </details>
+
+  <!-- ELEVENLABS -->
+  <details class="section" id="elevenlabs">
+    <summary class="section-header">
+      <h2>🎙️ ElevenLabs — أسعار الصوت والتحويل النصي</h2>
+      <span class="pill">مصدر رسمي: elevenlabs.io</span>
+    </summary>
+
+    <div class="wa-note">
+      <strong>كيف يعمل التسعير؟</strong> ElevenLabs تعتمد نظام "Credits" — كل باقة شهرية تمنحك رصيداً من الكريديت، وكل ميزة (تحويل نص لصوت، تحويل صوت لنص، موسيقى...) تستهلك عدداً مختلفاً من الكريديت لكل وحدة استخدام. الاشتراك السنوي يعادل دفع 10 أشهر فقط (شهرين مجاناً تقريباً).
+    </div>
+
+    <div class="wa-grid wa-grid-4">
+      <div class="wa-card">
+        <div class="wa-type">Free</div>
+        <div class="wa-desc">للتجربة الشخصية</div>
+        <div class="wa-price" style="color:var(--text2)">$0<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">10,000 كريديت/شهر</div>
+        <div class="wa-example">استخدام غير تجاري فقط</div>
+      </div>
+      <div class="wa-card">
+        <div class="wa-type">Starter</div>
+        <div class="wa-desc">أفراد ومشاريع صغيرة</div>
+        <div class="wa-price" style="color:var(--blue)">$6<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">30,000 كريديت/شهر</div>
+        <div class="wa-example">ترخيص تجاري</div>
+      </div>
+      <div class="wa-card" style="border-color:var(--purple)">
+        <div class="wa-type">Creator</div>
+        <div class="wa-desc">صنّاع محتوى</div>
+        <div class="wa-price" style="color:var(--purple)">$22<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">121,000 كريديت/شهر</div>
+        <div class="wa-example">$11 أول شهر (عرض ترويجي)</div>
+        <div class="wa-example">استنساخ صوت احترافي (العدد غير محدد رسمياً)</div>
+      </div>
+      <div class="wa-card">
+        <div class="wa-type">Pro</div>
+        <div class="wa-desc">استخدام احترافي</div>
+        <div class="wa-price" style="color:var(--green)">$99<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">600,000 كريديت/شهر</div>
+        <div class="wa-example">جودة صوت 192kbps</div>
+        <div class="wa-example">صوت احترافي مستنسخ واحد</div>
+      </div>
+      <div class="wa-card">
+        <div class="wa-type">Scale</div>
+        <div class="wa-desc">فرق متوسطة</div>
+        <div class="wa-price" style="color:var(--yellow)">$299<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">1,800,000 كريديت/شهر</div>
+        <div class="wa-example">3 مقاعد فريق عمل</div>
+        <div class="wa-example">3 أصوات احترافية مستنسخة</div>
+      </div>
+      <div class="wa-card">
+        <div class="wa-type">Business</div>
+        <div class="wa-desc">شركات وفرق كبيرة</div>
+        <div class="wa-price" style="color:var(--red)">$990<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">6,000,000 كريديت/شهر</div>
+        <div class="wa-example">10 مقاعد فريق عمل</div>
+        <div class="wa-example">10 أصوات احترافية مستنسخة</div>
+      </div>
+      <div class="wa-card">
+        <div class="wa-type">Enterprise</div>
+        <div class="wa-desc">حسب الطلب</div>
+        <div class="wa-price" style="color:var(--text2);font-size:15px;">تواصل للتسعير</div>
+        <div class="wa-example">كريديت مخصص حسب الاتفاق</div>
+        <div class="wa-example">شروط واتفاقية خدمة مخصصة</div>
+      </div>
+    </div>
+
+    <p style="margin:-6px 0 16px;color:var(--text2);font-size:12px;">
+      * حد استنساخ الصوت الاحترافي في باقة Creator غير موضّح بشكل رقمي في المصدر الرسمي وقت الكتابة — لم يتم افتراض رقم تفادياً لمعلومة غير دقيقة.
+    </p>
+
+    <h3 style="margin-bottom:10px;font-size:15px;">💳 تكلفة الكريديت لكل ميزة</h3>
+    <div class="scroll-hint">⇠ مرر يميناً ويساراً لعرض كل الأعمدة ⇢</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>الميزة</th><th>الوحدة</th><th>تكلفة الكريديت</th></tr>
+        </thead>
+        <tbody id="elCostTableBody"></tbody>
+      </table>
+    </div>
+    <p style="margin-top:8px;color:var(--text2);font-size:12px;">
+      * الأسعار والتفاصيل الدقيقة والمحدثة على <a href="https://elevenlabs.io/pricing" style="color:var(--blue)">صفحة التسعير الرسمية لـ ElevenLabs</a>.
+    </p>
+
+    <!-- EL CALCULATOR -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin-top:20px;">
+      <h3 style="margin-bottom:16px;font-size:15px;">🧮 حاسبة استهلاك الكريديت الشهري</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;">
+        <div class="form-group">
+          <label>الباقة</label>
+          <select id="elPlan" onchange="calcEL()"></select>
+        </div>
+        <div class="form-group">
+          <label>أحرف تحويل نص لصوت/شهر</label>
+          <input type="number" id="elTts" value="50000" oninput="calcEL()">
+        </div>
+        <div class="form-group">
+          <label>دقائق تحويل صوت لنص/شهر</label>
+          <input type="number" id="elStt" value="0" oninput="calcEL()">
+        </div>
+        <div class="form-group">
+          <label>دقائق موسيقى/شهر</label>
+          <input type="number" id="elMusic" value="0" oninput="calcEL()">
+        </div>
+        <div class="form-group">
+          <label>عمليات مؤثرات صوتية/شهر</label>
+          <input type="number" id="elSfx" value="0" oninput="calcEL()">
+        </div>
+      </div>
+      <div id="elResult" style="background:var(--bg3);border-radius:8px;padding:16px;margin-top:6px;font-size:14px;"></div>
+    </div>
+
+    <!-- ELEVENLABS AGENTS (CONVERSATIONAL AI) -->
+    <h3 style="margin:28px 0 10px;font-size:16px;">🤖 ElevenLabs Agents — الوكلاء الصوتيون (Conversational AI)</h3>
+    <div class="wa-note">
+      <strong>تنبيه بخصوص التعقيد:</strong> باقة Agents منفصلة عن باقات الكريديت العادية أعلاه — لها سعر شهري خاص يمنحك عدد دقائق محادثة صوتية وحد أقصى للمكالمات المتزامنة (Concurrency). <strong style="color:var(--yellow)">الأهم: تكلفة نموذج الـ LLM المستخدم داخل الوكيل وتكلفة الاتصال الهاتفي (Telephony) تُحتسب بشكل منفصل وإضافي فوق سعر الباقة</strong>، وتختلف حسب مزوّد النموذج والمزود الهاتفي الذي تختاره — وهذا ما يجعل تسعير هذا المنتج أكثر تعقيداً من باقات التحويل النصي/الصوتي العادية.
+    </div>
+
+    <div class="wa-grid wa-grid-4">
+      <div class="wa-card">
+        <div class="wa-type">Free</div>
+        <div class="wa-desc">للتجربة الشخصية</div>
+        <div class="wa-price" style="color:var(--text2)">$0<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">15 دقيقة محادثة/شهر</div>
+        <div class="wa-example">4 مكالمات متزامنة كحد أقصى</div>
+      </div>
+      <div class="wa-card">
+        <div class="wa-type">Starter</div>
+        <div class="wa-desc">أفراد ومشاريع صغيرة</div>
+        <div class="wa-price" style="color:var(--blue)">$6<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">75 دقيقة محادثة/شهر</div>
+        <div class="wa-example">6 مكالمات متزامنة كحد أقصى</div>
+      </div>
+      <div class="wa-card" style="border-color:var(--purple)">
+        <div class="wa-type">Creator</div>
+        <div class="wa-desc">صنّاع محتوى</div>
+        <div class="wa-price" style="color:var(--purple)">$22<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">275 دقيقة محادثة/شهر</div>
+        <div class="wa-example">10 مكالمات متزامنة كحد أقصى</div>
+        <div class="wa-example">$11 أول شهر (عرض ترويجي)</div>
+      </div>
+      <div class="wa-card">
+        <div class="wa-type">Pro</div>
+        <div class="wa-desc">استخدام احترافي</div>
+        <div class="wa-price" style="color:var(--green)">$99<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">1,238 دقيقة محادثة/شهر</div>
+        <div class="wa-example">20 مكالمة متزامنة كحد أقصى</div>
+      </div>
+      <div class="wa-card">
+        <div class="wa-type">Scale</div>
+        <div class="wa-desc">فرق متوسطة</div>
+        <div class="wa-price" style="color:var(--yellow)">$299<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">3,738 دقيقة محادثة/شهر</div>
+        <div class="wa-example">30 مكالمة متزامنة كحد أقصى</div>
+      </div>
+      <div class="wa-card">
+        <div class="wa-type">Business</div>
+        <div class="wa-desc">شركات وفرق كبيرة</div>
+        <div class="wa-price" style="color:var(--red)">$990<span class="wa-unit">/شهر</span></div>
+        <div class="wa-example">12,375 دقيقة محادثة/شهر</div>
+        <div class="wa-example">40 مكالمة متزامنة كحد أقصى</div>
+      </div>
+      <div class="wa-card">
+        <div class="wa-type">Enterprise</div>
+        <div class="wa-desc">حسب الطلب</div>
+        <div class="wa-price" style="color:var(--text2);font-size:15px;">تواصل للتسعير</div>
+        <div class="wa-example">دقائق وحد تزامن مخصصان حسب الاتفاق</div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg3);border-radius:8px;padding:14px 16px;margin:14px 0;font-size:13px;line-height:1.9;">
+      <strong>رسوم إضافية عند تجاوز الباقة أو الحاجة لتوسع مؤقت:</strong><br>
+      • دقائق إضافية بعد استهلاك رصيد الباقة: <strong style="color:var(--orange)">$0.08 لكل دقيقة</strong><br>
+      • Burst Pricing (تجاوز مؤقت لحد التزامن حتى 3× الحد الأصلي): <strong style="color:var(--orange)">$0.16 لكل دقيقة</strong> (ضعف السعر العادي)<br>
+      • رسائل نصية داخل الوكيل: <strong style="color:var(--orange)">$0.003 لكل رسالة</strong><br>
+      • لا حد لعدد الوكلاء (Agents) التي يمكن إنشاؤها — الحد الوحيد هو عدد المكالمات المتزامنة
+    </div>
+
+    <p style="margin-bottom:0;color:var(--text2);font-size:12px;">
+      * التكلفة الفعلية للوكيل الصوتي = سعر باقة Agents + تكلفة نموذج LLM المُستخدم (حسب المزود) + تكلفة الاتصال الهاتفي (Telephony) إن وُجد. التفاصيل الكاملة والمحدّثة على <a href="https://elevenlabs.io/pricing/agents" style="color:var(--blue)">صفحة تسعير ElevenLabs Agents الرسمية</a>.
+    </p>
+  </details>
 
   <!-- USE CASES -->
-  <div class="section" id="usecases">
-    <div class="section-header">
+  <details class="section" id="usecases">
+    <summary class="section-header">
       <h2>💡 حالات الاستخدام والأمثلة</h2>
       <span class="pill">مع توصيات محدثة 2026</span>
-    </div>
+    </summary>
     <div class="usecase-grid">
       <div class="usecase-card">
         <div class="uc-title">🤖 Chatbot خدمة عملاء</div>
@@ -526,11 +758,14 @@
         <div class="uc-cost" style="color:var(--yellow)">💰 ~$5–15/شهر لـ 500 مقالة</div>
       </div>
     </div>
-  </div>
+  </details>
 
   <!-- COMPLEXITY -->
-  <div class="section" id="complexity">
-    <div class="section-header"><h2>🎯 دليل اختيار النموذج حسب التعقيد</h2></div>
+  <details class="section" id="complexity">
+    <summary class="section-header">
+      <h2>🎯 دليل اختيار النموذج حسب التعقيد</h2>
+      <span class="pill">دليل سريع لاختيار النموذج المناسب</span>
+    </summary>
 
     <div class="complexity-level" style="border-color:#238636">
       <div><div class="cl-label" style="color:var(--green)">💚 بسيط</div><div style="font-size:12px;color:var(--text2)">$0.1 – $1/M</div></div>
@@ -574,7 +809,7 @@
         <span class="model-pill" style="color:var(--blue)">Gemini Flash free tier</span>
       </div>
     </div>
-  </div>
+  </details>
 
 </main>
 
@@ -638,16 +873,16 @@
 // =====================================================================
 // SINGLE SOURCE OF TRUTH — لإضافة نموذج جديد أضف سطراً هنا فقط.
 // الجدول والحاسبة والتشات بوت كلها تُبنى من هذه البيانات تلقائياً.
-// آخر تحديث من المصادر الرسمية: 2026-07-05
+// آخر تحديث من المصادر الرسمية: 2026-08-29
 // =====================================================================
-const DATA_UPDATED = '5 يوليو 2026';
+const DATA_UPDATED = '30 أغسطس 2026';
 
 const MODELS = [
   // Anthropic — platform.claude.com/docs/en/about-claude/pricing
   { name:'Claude Haiku 4.5',   provider:'anthropic', providerLabel:'Anthropic', input:1.00,  output:5.00,  context:'200K', tier:'mid',     uses:['chatbot','كود سريع','agents خفيفة'], notes:'أفضل سعر/أداء من Claude', isNew:false },
   { name:'Claude Sonnet 4.6',  provider:'anthropic', providerLabel:'Anthropic', input:3.00,  output:15.00, context:'1M',   tier:'mid',     uses:['كود','تحليل','كتابة','agents'], notes:'حصان العمل — 1M context', isNew:false },
-  { name:'Claude Opus 4.8',    provider:'anthropic', providerLabel:'Anthropic', input:5.00,  output:25.00, context:'1M',   tier:'premium', uses:['تفكير معقد','agents','بحث'], notes:'الأقوى من Anthropic — أرخص بثلث من Opus السابق', isNew:false },
-  { name:'Claude Sonnet 5',    provider:'anthropic', providerLabel:'Anthropic', input:2.00,  output:10.00, context:'1M',   tier:'mid',     uses:['كود','تحليل','agents'], notes:'سعر تعريفي $2/$10 حتى 31 أغسطس 2026، ثم $3/$15', isNew:true },
+  { name:'Claude Opus 4.8',    provider:'anthropic', providerLabel:'Anthropic', input:5.00,  output:25.00, context:'1M',   tier:'premium', uses:['تفكير معقد','agents','بحث'], notes:'الأقوى من Anthropic — أرخص بثلث من Opus السابق', isNew:false, priceChange:{dir:'down'} },
+  { name:'Claude Sonnet 5',    provider:'anthropic', providerLabel:'Anthropic', input:2.00,  output:10.00, context:'1M',   tier:'mid',     uses:['كود','تحليل','agents'], notes:'$2/$10 سعر دائم — الزيادة إلى $3/$15 التي كانت معلنة سابقاً أُلغيت رسمياً ولن تحدث', isNew:true },
   { name:'Claude Fable 5',     provider:'anthropic', providerLabel:'Anthropic', input:10.00, output:50.00, context:'1M',   tier:'premium', uses:['كتابة إبداعية','سرد قصصي'], notes:'موجّه للكتابة والسرد الإبداعي', isNew:true },
   { name:'Claude Mythos 5',    provider:'anthropic', providerLabel:'Anthropic', input:10.00, output:50.00, context:'1M',   tier:'premium', uses:['تفكير معقد','بحث متقدم'], notes:'توفر محدود (limited availability)', isNew:true },
 
@@ -659,13 +894,17 @@ const MODELS = [
   { name:'GPT-5.5',            provider:'openai', providerLabel:'OpenAI', input:5.00,  output:30.00, context:'1M',   tier:'premium', uses:['reasoning','بحث','agents معقدة'], notes:'flagship أبريل 2026', isNew:true },
   { name:'o3',                 provider:'openai', providerLabel:'OpenAI', input:2.00,  output:8.00,  context:'200K', tier:'mid',     uses:['رياضيات','reasoning'], notes:'reasoning tokens تُحتسب output', isNew:false },
   { name:'o4-mini',            provider:'openai', providerLabel:'OpenAI', input:1.10,  output:4.40,  context:'200K', tier:'cheap',   uses:['reasoning رخيص','STEM'], notes:'أرخص reasoning من OpenAI', isNew:false },
+  { name:'GPT-5.6 Luna',       provider:'openai', providerLabel:'OpenAI', input:0.20,  output:1.20,  context:'1M',   tier:'cheap',   uses:['تصنيف','مهام بسيطة','حجم كبير'], notes:'الأرخص في عائلة GPT-5.6 — سعر أعلى ($0.40/$1.80) فوق 272K context', isNew:true },
+  { name:'GPT-5.6 Terra',      provider:'openai', providerLabel:'OpenAI', input:2.00,  output:12.00, context:'1M',   tier:'mid',     uses:['إنتاج','كود','agents'], notes:'توازن سعر/أداء — سعر أعلى ($4/$18) فوق 272K context', isNew:true },
+  { name:'GPT-5.6 Sol',        provider:'openai', providerLabel:'OpenAI', input:4.00,  output:20.00, context:'1M',   tier:'premium', uses:['reasoning معقد','بحث','agents متقدمة'], notes:'flagship يوليو 2026 — سعر أعلى ($8/$30) فوق 272K context، سعر ترويجي حتى 21 نوفمبر 2026', isNew:true },
 
   // Google — ai.google.dev/gemini-api/docs/pricing
   { name:'Gemini 2.5 Flash-Lite', provider:'google', providerLabel:'Google', input:0.10, output:0.40,  context:'1M', tier:'cheap',   uses:['حجم ضخم','تصنيف'], notes:'الأرخص من Google', isNew:false },
   { name:'Gemini 3.1 Flash-Lite', provider:'google', providerLabel:'Google', input:0.25, output:1.50,  context:'1M', tier:'cheap',   uses:['ملخصات','استخراج'], notes:'جيل 3 الاقتصادي', isNew:true },
-  { name:'Gemini 3 Flash',        provider:'google', providerLabel:'Google', input:0.50, output:3.00,  context:'1M', tier:'cheap',   uses:['RAG','multimodal','سرعة'], notes:'audio input بسعر أعلى', isNew:true },
+  { name:'Gemini 3 Flash Preview', provider:'google', providerLabel:'Google', input:0.50, output:3.00,  context:'1M', tier:'cheap',   uses:['RAG','multimodal','سرعة'], notes:'audio input بسعر أعلى — الاسم الرسمي في صفحة التسعير هو gemini-3-flash-preview', isNew:true },
   { name:'Gemini 3.5 Flash',      provider:'google', providerLabel:'Google', input:1.50, output:9.00,  context:'1M', tier:'mid',     uses:['كود','agents','تحليل'], notes:'مايو 2026 — يتفوق على 3.1 Pro في الكود بسعر أقل', isNew:true },
-  { name:'Gemini 3.1 Pro',        provider:'google', providerLabel:'Google', input:2.00, output:12.00, context:'1M', tier:'mid',     uses:['تحليل طويل','رؤية','بحث'], notes:'$4 input فوق 200K — لم يعد في الطبقة المجانية منذ أبريل 2026', isNew:true },
+  { name:'Gemini 3.7 Flash',      provider:'google', providerLabel:'Google', input:0.75, output:3.75,  context:'1M', tier:'cheap',   uses:['RAG','multimodal','سرعة'], notes:'سعر تعريفي حتى 31 ديسمبر 2026، يتضاعف إلى $1.50/$7.50 بعد ذلك', isNew:true, priceChange:{dir:'up-soon', date:'31 ديسمبر 2026'} },
+  { name:'Gemini 3.1 Pro',        provider:'google', providerLabel:'Google', input:2.00, output:12.00, context:'1M', tier:'mid',     uses:['تحليل طويل','رؤية','بحث'], notes:'$4 input و$18 output فوق 200K — لم يعد في الطبقة المجانية منذ أبريل 2026', isNew:true },
 
   // Meta Llama (مفتوح — الأسعار عبر مزودين مثل Together)
   { name:'Llama 4 Scout',      provider:'meta', providerLabel:'Meta', input:0.11, output:0.34, context:'10M', tier:'cheap', uses:['context ضخم','RAG'], notes:'مفتوح — 10M context، السعر عبر Together', isNew:false },
@@ -678,7 +917,8 @@ const MODELS = [
 
   // Alibaba Qwen
   { name:'Qwen 3.6 Plus',      provider:'alibaba', providerLabel:'Alibaba', input:0.325, output:1.95, context:'1M', tier:'cheap', uses:['chatbot','عربي','ملخصات'], notes:'دعم عربي قوي — سعر Bailian الرسمي (تسعير متدرّج فوق 256K)', isNew:true },
-  { name:'Qwen 3.7 Max',       provider:'alibaba', providerLabel:'Alibaba', input:2.40, output:9.60,  context:'256K', tier:'mid',   uses:['كود','reasoning','عربي'], notes:'ينافس النماذج الغربية في الكود (سعر تقريبي)', isNew:true },
+  { name:'Qwen 3.7 Max',       provider:'alibaba', providerLabel:'Alibaba', input:2.40, output:9.60,  context:'256K', tier:'mid',   uses:['كود','reasoning','عربي'], notes:'ينافس النماذج الغربية في الكود — بيانات غير متطابقة بين المصادر، السعر تقريبي', isNew:true },
+  { name:'Qwen 3.8 Max',       provider:'alibaba', providerLabel:'Alibaba', input:2.00, output:6.00,  context:'1M',   tier:'premium', uses:['كود','reasoning','متعدد الوسائط'], notes:'الأحدث والأقوى من Qwen — 2.4T معامل، أُطلق أغسطس 2026 (سعر DashScope الرسمي)', isNew:true },
 
   // Moonshot Kimi
   { name:'Kimi K2.6',          provider:'kimi', providerLabel:'Moonshot', input:0.95, output:4.00, context:'256K', tier:'cheap', uses:['كود','agents','context طويل'], notes:'مفتوح — caching تلقائي', isNew:true },
@@ -705,6 +945,38 @@ const WA_RATES = [
   { country:'🌍 باقي العالم', mkt:0.0592, util:0.0130, auth:0.0180 },
 ];
 
+// ElevenLabs — تكلفة الكريديت لكل ميزة (Credits)
+const EL_COST = [
+  { feature:'🗣️ تحويل نص لصوت (TTS)',        unit:'لكل حرف',    cost:1 },
+  { feature:'🎤 تحويل صوت لنص (STT)',         unit:'لكل دقيقة',  cost:330 },
+  { feature:'🎵 توليد موسيقى (Music)',         unit:'لكل دقيقة',  cost:900 },
+  { feature:'🔊 مؤثرات صوتية (Sound Effects)', unit:'لكل عملية', cost:200 },
+  { feature:'🎭 تغيير/عزل الصوت',              unit:'لكل دقيقة',  cost:1000 },
+  { feature:'🌐 الدبلجة (Dubbing)',            unit:'لكل دقيقة',  cost:'2,000 – 10,000 (حسب النوع)' },
+];
+
+// ElevenLabs — الباقات الشهرية (السعر بالدولار، الكريديت شهرياً)
+const EL_PLANS = [
+  { name:'Free',       price:0,   credits:10000 },
+  { name:'Starter',    price:6,   credits:30000 },
+  { name:'Creator',    price:22,  credits:121000 },
+  { name:'Pro',        price:99,  credits:600000 },
+  { name:'Scale',      price:299, credits:1800000 },
+  { name:'Business',   price:990, credits:6000000 },
+];
+
+// ElevenLabs Agents (Conversational AI) — الباقات الشهرية (دقائق محادثة + حد التزامن)
+// المصدر: elevenlabs.io/pricing/agents
+const EL_AGENTS_PLANS = [
+  { name:'Free',       price:0,   minutes:15,    concurrency:4 },
+  { name:'Starter',    price:6,   minutes:75,    concurrency:6 },
+  { name:'Creator',    price:22,  minutes:275,   concurrency:10 },
+  { name:'Pro',        price:99,  minutes:1238,  concurrency:20 },
+  { name:'Scale',      price:299, minutes:3738,  concurrency:30 },
+  { name:'Business',   price:990, minutes:12375, concurrency:40 },
+  { name:'Enterprise', price:null, minutes:null, concurrency:null },
+];
+
 // ==================== RENDER TABLE ====================
 const providerTagClass = { anthropic:'tag-anthropic', openai:'tag-openai', google:'tag-google', meta:'tag-meta', deepseek:'tag-deepseek', alibaba:'tag-alibaba', kimi:'tag-kimi', zhipu:'tag-zhipu', other:'tag-other' };
 const providerDot = { anthropic:'#ffa657', openai:'#3fb950', google:'#58a6ff', meta:'#bc8cff', deepseek:'#f85149', alibaba:'#ffa657', kimi:'#58a6ff', zhipu:'#79c0ff', other:'#8b949e' };
@@ -712,11 +984,28 @@ const tierLabel = { cheap:['tier-cheap','رخيص'], mid:['tier-mid','متوسط
 
 function priceStr(v) { return v === 0 ? 'مجاني' : '$' + v.toFixed(v < 0.1 ? 3 : 2); }
 
+let favoriteModels = new Set(JSON.parse(localStorage.getItem('favoriteModels') || '[]'));
+
+function toggleFavorite(name) {
+  if (favoriteModels.has(name)) favoriteModels.delete(name); else favoriteModels.add(name);
+  localStorage.setItem('favoriteModels', JSON.stringify([...favoriteModels]));
+  applyFilters();
+}
+
+function priceChangeBadge(pc) {
+  if (!pc) return '';
+  if (pc.dir === 'down') return '<span class="price-down-badge">▼ انخفض السعر</span>';
+  if (pc.dir === 'up-soon') return `<span class="price-soon-badge">⏳ يرتفع السعر بعد ${pc.date}</span>`;
+  return '';
+}
+
 function renderTable(list) {
   document.getElementById('tableBody').innerHTML = list.map(m => {
     const [tc, tl] = tierLabel[m.tier];
+    const isFav = favoriteModels.has(m.name);
     return `<tr>
-      <td><strong>${m.name}</strong>${m.isNew ? '<span class="new-badge">جديد</span>' : ''}</td>
+      <td class="fav-star ${isFav ? 'active' : ''}" onclick="toggleFavorite('${m.name.replace(/'/g, "\\'")}')" title="إضافة للمفضلة">${isFav ? '⭐' : '☆'}</td>
+      <td><strong>${m.name}</strong>${m.isNew ? '<span class="new-badge">جديد</span>' : ''}${priceChangeBadge(m.priceChange)}</td>
       <td><span class="provider-badge ${providerTagClass[m.provider]}"><span class="dot" style="background:${providerDot[m.provider]}"></span>${m.providerLabel}</span></td>
       <td class="price-cell price-input">${priceStr(m.input)}</td>
       <td class="price-cell price-output">${priceStr(m.output)}</td>
@@ -730,7 +1019,7 @@ function renderTable(list) {
 }
 
 // ==================== FILTER / SORT ====================
-let activeProvider = 'all', activeTier = null, sortKey = null, sortAsc = true;
+let activeProvider = 'all', activeTier = null, sortKey = null, sortAsc = true, showFavoritesOnly = false;
 
 function parseCtx(s) { const n = parseFloat(s); return s.includes('M') ? n * 1000 : n; }
 
@@ -739,6 +1028,7 @@ function currentList() {
   let list = MODELS.filter(m =>
     (activeProvider === 'all' || m.provider === activeProvider) &&
     (!activeTier || m.tier === activeTier) &&
+    (!showFavoritesOnly || favoriteModels.has(m.name)) &&
     (!search || (m.name + m.providerLabel + m.uses.join(' ') + m.notes).toLowerCase().includes(search))
   );
   if (sortKey) {
@@ -767,14 +1057,51 @@ function filterTier(t, btn) {
   }
   applyFilters();
 }
+function filterFavorites(btn) {
+  showFavoritesOnly = !showFavoritesOnly;
+  btn.classList.toggle('active-fav', showFavoritesOnly);
+  applyFilters();
+}
+function copyShareLink(btn) {
+  const params = new URLSearchParams();
+  if (activeProvider !== 'all') params.set('provider', activeProvider);
+  if (activeTier) params.set('tier', activeTier);
+  if (showFavoritesOnly) params.set('fav', '1');
+  const search = document.getElementById('searchBox').value;
+  if (search) params.set('q', search);
+  if (sortKey) { params.set('sort', sortKey); params.set('dir', sortAsc ? 'asc' : 'desc'); }
+  const url = window.location.origin + window.location.pathname + (params.toString() ? '?' + params.toString() : '') + '#models';
+  navigator.clipboard.writeText(url).then(() => {
+    const original = btn.textContent;
+    btn.textContent = '✅ تم النسخ!';
+    setTimeout(() => { btn.textContent = original; }, 1800);
+  });
+}
+function updateSortArrows() {
+  document.querySelectorAll('.sort-arrow').forEach(span => {
+    const th = span.closest('th');
+    if (span.dataset.key === sortKey) {
+      span.textContent = sortAsc ? '↑' : '↓';
+      th.classList.add('sorted');
+    } else {
+      span.textContent = '↕';
+      th.classList.remove('sorted');
+    }
+  });
+}
 function sortModels(key) {
   if (sortKey === key) sortAsc = !sortAsc; else { sortKey = key; sortAsc = true; }
+  updateSortArrows();
   applyFilters();
 }
 
 // ==================== COST CALCULATOR ====================
 function fmt(n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function fmtBig(n) { if (n >= 1e6) return (n/1e6).toFixed(1)+'M'; if (n >= 1e3) return (n/1e3).toFixed(1)+'K'; return String(n); }
+
+// أسعار صرف تقريبية مقابل الدولار (ثابتة، للعرض التقديري فقط - وليست أسعار لحظية)
+const FX_RATES = { USD: 1, JOD: 0.709, SAR: 3.75 };
+const FX_SYMBOLS = { USD: '$', JOD: 'د.أ', SAR: 'ر.س' };
 
 function calculateCosts() {
   const reqDay = +document.getElementById('reqPerDay').value;
@@ -797,11 +1124,15 @@ function calculateCosts() {
   const costs = MODELS.map(m => ({ name: m.name, cost: monthlyIn/1e6*m.input + monthlyOut/1e6*m.output }))
     .sort((a, b) => a.cost - b.cost);
 
+  const currency = document.getElementById('calcCurrency')?.value || 'USD';
+  const rate = FX_RATES[currency];
+  const symbol = FX_SYMBOLS[currency];
+
   document.getElementById('calcResults').innerHTML = costs.map((c, i) => {
     const cls = c.cost < 5 ? 'cheap' : c.cost < 50 ? 'mid' : 'expensive';
     return `<div class="calc-row ${i===0?'best':''}">
       <div><div>${c.name}</div>${i===0?'<div class="best-label">⭐ الأرخص</div>':''}</div>
-      <div class="cost ${cls}">$${fmt(c.cost)}/شهر</div>
+      <div class="cost ${cls}">${symbol}${fmt(c.cost * rate)}/شهر</div>
     </div>`;
   }).join('');
 
@@ -872,13 +1203,16 @@ function updateComparison() {
   }
   empty.style.display = 'none';
   const min = selected[0].cost;
+  const currency = document.getElementById('calcCurrency')?.value || 'USD';
+  const rate = FX_RATES[currency];
+  const symbol = FX_SYMBOLS[currency];
   tbody.innerHTML = selected.map(m => {
     const cls = m.cost < 5 ? 'cheap' : m.cost < 50 ? 'mid' : 'expensive';
     return `<tr>
       <td>${m.name}${m.cost === min ? ' <span class="best-label">⭐ الأرخص</span>' : ''}</td>
       <td>$${m.input.toFixed(2)}</td>
       <td>$${m.output.toFixed(2)}</td>
-      <td class="cost ${cls}">$${fmt(m.cost)}/شهر</td>
+      <td class="cost ${cls}">${symbol}${fmt(m.cost * rate)}/شهر</td>
       <td><button class="filter-btn" onclick="toggleCompareModel('${m.name.replace(/'/g,"\\'")}');renderCompareList();">✕ إزالة</button></td>
     </tr>`;
   }).join('');
@@ -917,13 +1251,61 @@ function calcWA() {
     </div>`;
 }
 
+// ==================== ELEVENLABS ====================
+function renderEL() {
+  document.getElementById('elCostTableBody').innerHTML = EL_COST.map(c =>
+    `<tr><td>${c.feature}</td>
+     <td>${c.unit}</td>
+     <td class="price-cell" style="color:var(--purple)">${typeof c.cost === 'number' ? c.cost.toLocaleString() : c.cost}</td></tr>`
+  ).join('');
+  document.getElementById('elPlan').innerHTML = EL_PLANS.map((p, i) =>
+    `<option value="${i}"${p.name === 'Creator' ? ' selected' : ''}>${p.name} — $${p.price}/شهر (${p.credits.toLocaleString()} كريديت)</option>`
+  ).join('');
+}
+
+function calcEL() {
+  const p = EL_PLANS[+document.getElementById('elPlan').value];
+  const tts = +document.getElementById('elTts').value || 0;
+  const stt = +document.getElementById('elStt').value || 0;
+  const music = +document.getElementById('elMusic').value || 0;
+  const sfx = +document.getElementById('elSfx').value || 0;
+  const ttsCredits = tts * 1;
+  const sttCredits = stt * 330;
+  const musicCredits = music * 900;
+  const sfxCredits = sfx * 200;
+  const totalCredits = ttsCredits + sttCredits + musicCredits + sfxCredits;
+  const overBy = totalCredits - p.credits;
+  const statusHtml = overBy > 0
+    ? `<strong style="color:var(--red)">تتجاوز رصيد الباقة بـ ${fmt(overBy)} كريديت</strong> — قد تحتاج باقة أعلى أو كريديت إضافي`
+    : `<strong style="color:var(--green)">ضمن رصيد الباقة</strong> — متبقي ${fmt(p.credits - totalCredits)} كريديت`;
+  document.getElementById('elResult').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;">
+      <div>تحويل نص لصوت (${tts.toLocaleString()} حرف): <strong style="color:var(--blue)">${fmt(ttsCredits)} كريديت</strong></div>
+      <div>تحويل صوت لنص (${stt.toLocaleString()} دقيقة): <strong style="color:var(--yellow)">${fmt(sttCredits)} كريديت</strong></div>
+      <div>موسيقى (${music.toLocaleString()} دقيقة): <strong style="color:var(--purple)">${fmt(musicCredits)} كريديت</strong></div>
+      <div>مؤثرات صوتية (${sfx.toLocaleString()} عملية): <strong style="color:var(--orange)">${fmt(sfxCredits)} كريديت</strong></div>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:10px;font-size:15px;">
+      إجمالي الاستهلاك الشهري: <strong style="font-size:20px;">${fmt(totalCredits)} كريديت</strong>
+      <span style="color:var(--text2);font-size:12px;margin-right:10px;">من أصل ${p.credits.toLocaleString()} كريديت في باقة ${p.name} ($${p.price}/شهر)</span>
+      <div style="margin-top:8px;">${statusHtml}</div>
+    </div>`;
+}
+
 // ==================== CHATBOT ====================
 function buildSystemPrompt() {
   const modelsTxt = MODELS.map(m =>
     `${m.name} (${m.providerLabel}): input $${m.input}/M, output $${m.output}/M, context ${m.context}, فئة ${m.tier}, أفضل لـ: ${m.uses.join('،')}. ${m.notes}`
   ).join('\n');
   const waTxt = WA_RATES.map(r => `${r.country}: Marketing $${r.mkt}, Utility $${r.util}, Auth $${r.auth} لكل رسالة مُسلّمة`).join('\n');
-  return `أنت مساعد متخصص في أسعار نماذج الذكاء الاصطناعي وأسعار WhatsApp Business API. أجب بالعربية (أو بلغة المستخدم) بإيجاز ودقة، وأظهر خطوات الحساب.
+  const elPlansTxt = EL_PLANS.map(p => `${p.name}: $${p.price}/شهر، ${p.credits.toLocaleString()} كريديت/شهر`).join('\n');
+  const elCostTxt = EL_COST.map(c => `${c.feature}: ${c.unit} = ${c.cost} كريديت`).join('\n');
+  const elAgentsTxt = EL_AGENTS_PLANS.map(p =>
+    p.price === null
+      ? `${p.name}: حسب الاتفاق (Enterprise) — دقائق وحد تزامن مخصصان`
+      : `${p.name}: $${p.price}/شهر، ${p.minutes.toLocaleString()} دقيقة محادثة/شهر، حتى ${p.concurrency} مكالمة متزامنة`
+  ).join('\n');
+  return `أنت مساعد متخصص في أسعار نماذج الذكاء الاصطناعي، أسعار WhatsApp Business API، وأسعار ElevenLabs (تحويل نص لصوت والوكلاء الصوتيون Agents). أجب بالعربية (أو بلغة المستخدم) بإيجاز ودقة، وأظهر خطوات الحساب.
 
 ## بيانات أسعار النماذج (لكل مليون توكن USD، محدثة ${DATA_UPDATED} من المصادر الرسمية):
 ${modelsTxt}
@@ -948,6 +1330,23 @@ ${modelsTxt}
 ${waTxt}
 
 ## بوت واتساب ذكي: التكلفة = رسائل واتساب القالبية فقط + تكلفة LLM لكل الردود. ردود Service مجانية على واتساب فتكلفتها هي تكلفة LLM فقط.
+
+## أسعار ElevenLabs — باقات الاشتراك الشهرية (تحويل نص لصوت وغيرها من ميزات الصوت):
+${elPlansTxt}
+تكلفة الكريديت لكل ميزة:
+${elCostTxt}
+- التكلفة = عدد الوحدات (أحرف/دقائق/عمليات) × تكلفة الكريديت للميزة، ثم مقارنة الناتج بالكريديت الشهري المتاح في الباقة
+- الباقات الأعلى تمنح سعر كريديت فعلي أرخص (اقتصاديات الحجم)
+
+## أسعار ElevenLabs Agents (Conversational AI — الوكلاء الصوتيون):
+هذا منتج منفصل عن باقات الكريديت أعلاه، له سعر ودقائق محادثة وحد تزامن خاصين به:
+${elAgentsTxt}
+رسوم إضافية:
+- دقائق زائدة عن رصيد الباقة: $0.08 لكل دقيقة
+- Burst Pricing (تجاوز مؤقت لحد التزامن حتى 3× الحد الأصلي): $0.16 لكل دقيقة (ضعف السعر العادي)
+- رسائل نصية داخل الوكيل: $0.003 لكل رسالة
+- لا حد لعدد الوكلاء الذين يمكن إنشاؤهم — الحد الوحيد هو عدد المكالمات المتزامنة
+- مهم جداً (هذا مصدر التعقيد الأساسي في تسعير Agents): سعر الباقة لا يشمل تكلفة نموذج الـ LLM المستخدم داخل الوكيل ولا تكلفة الاتصال الهاتفي (Telephony) — هذه تُحتسب بشكل منفصل وإضافي فوق سعر الباقة، وتختلف حسب مزوّد النموذج والمزود الهاتفي الذي يختاره المستخدم. عند شرح تكلفة Agents، وضّح دائماً أن التكلفة الإجمالية = سعر باقة Agents + تكلفة LLM + تكلفة Telephony (إن وُجدت)
 
 كن عملياً: أعطِ رقماً نهائياً واضحاً وتوصية بنموذج محدد.`;
 }
@@ -1036,15 +1435,62 @@ async function sendChat() {
 }
 
 // ==================== INIT ====================
+function restoreStateFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const provider = params.get('provider');
+  if (provider) {
+    activeProvider = provider;
+    const btn = document.querySelector(`.filter-btn[data-provider="${provider}"]`);
+    if (btn) { document.querySelectorAll('.filter-btn[data-provider]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  }
+  const tier = params.get('tier');
+  if (tier) {
+    activeTier = tier;
+    const btn = document.querySelector(`.filter-btn[data-tier="${tier}"]`);
+    if (btn) { document.querySelectorAll('.filter-btn:not([data-provider])').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  }
+  if (params.get('fav') === '1') {
+    showFavoritesOnly = true;
+    document.getElementById('favFilterBtn').classList.add('active-fav');
+  }
+  const q = params.get('q');
+  if (q) document.getElementById('searchBox').value = q;
+  const sort = params.get('sort');
+  if (sort) {
+    sortKey = sort;
+    sortAsc = params.get('dir') !== 'desc';
+    updateSortArrows();
+  }
+}
+
+function openCollapsibleTarget(hash) {
+  const id = (hash || '').replace('#', '');
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (el && el.tagName === 'DETAILS') el.open = true;
+}
+
+function initCollapsibleNav() {
+  document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => openCollapsibleTarget(link.getAttribute('href')));
+  });
+  window.addEventListener('hashchange', () => openCollapsibleTarget(window.location.hash));
+  if (window.location.hash) openCollapsibleTarget(window.location.hash);
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('lastUpdated').textContent = DATA_UPDATED;
-  renderTable(MODELS);
+  restoreStateFromUrl();
+  applyFilters();
   renderCompareList();
   calculateCosts();
   renderWA();
   calcWA();
+  renderEL();
+  calcEL();
   const savedKey = getApiKey();
   if (savedKey) document.getElementById('apiKeyInput').value = savedKey;
+  initCollapsibleNav();
 });
 </script>
 </body>
